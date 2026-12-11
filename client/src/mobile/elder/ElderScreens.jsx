@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import clsx from 'clsx'
-import { Camera, ClipboardPaste, Megaphone, MessageCircleReply, Phone, Send, Volume2, Square, ShieldAlert, Siren, ShieldCheck } from 'lucide-react'
+import { Bell, Camera, ClipboardPaste, Megaphone, MessageCircleReply, Phone, Send, Volume2, Square, ShieldAlert } from 'lucide-react'
 import { AppBar, Button, List, ListRow, Sheet, BottomAction, EmptyState, useMobileToast, Progress } from '../ui.jsx'
 import useJamStore, { personOf } from '../../store/useJamStore.js'
 import { SAMPLES, DONE, defang } from '../../lib/jam/engine.js'
@@ -43,30 +43,64 @@ export function MarkedText({ text, ranges = [] }) {
   return <p className="jt-msg">{parts}</p>
 }
 
-const LEVEL_ICON = { danger: Siren, doubt: ShieldAlert, care: ShieldAlert, ok: ShieldCheck }
+// 잠깐이(마스코트): 판정마다 표정이 다르다. 2025 대한민국디자인전람회 앱 수상작(솔티즈, 플러그)처럼 상태를 캐릭터 표정으로 보인다
+export function Mascot({ level, size = 120, className = '' }) {
+  return <img src={`${import.meta.env.BASE_URL}jam/mascot-${level}.webp`} width={size} height={size} alt="" aria-hidden="true" className={clsx('jt-mascot', className)} />
+}
 
-// 1단: 판정과 할 일(가장 큼). 2단: 수상한 부분(받은 문자와 이유). 카카오뱅크와 토스 사기 경고 화면 순서
-export function Verdict({ result, actions }) {
-  const Icon = LEVEL_ICON[result.level]
+const ORDER = ['ok', 'care', 'doubt', 'danger']
+export function Gauge({ level }) {
+  const idx = ORDER.indexOf(level)
   return (
-    <section className="jt-card jt-hero jam-verdict" aria-live="polite">
-      <div className="h-row">
-        <Icon className={clsx('h-icon', result.level)} strokeWidth={2.4} aria-hidden="true" />
-        <p className={clsx('h-label', result.level)}>{result.label}</p>
+    <div className="jt-gauge" role="img" aria-label={`위험 단계 4단계 중 ${idx + 1}단계, ${LEVEL_SHORT[level]}`}>
+      <div className="g-bar">{ORDER.map((l, i) => <span key={l} className={clsx(i <= idx && 'on', level)} />)}</div>
+      <div className="g-lab">{ORDER.map((l, i) => <span key={l} className={clsx(i === idx && 'cur')}>{LEVEL_SHORT[l]}</span>)}</div>
+    </div>
+  )
+}
+
+export function clock(at) {
+  const d = new Date(at)
+  const h = d.getHours()
+  return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+// 판정 카드: 왼쪽 판정 글, 오른쪽 잠깐이, 아래 4단계 눈금
+export function Verdict({ result }) {
+  return (
+    <section className={clsx('jt-card jt-hero jam-verdict', result.level)} aria-live="polite">
+      <div className="h-top">
+        <div className="h-text">
+          <p className={clsx('h-label', result.level)}>{result.label}</p>
+          <p className="h-inst">{result.inst}</p>
+          {result.summary && <p className="h-sum">{result.summary}</p>}
+        </div>
+        <Mascot level={result.level} size={112} className="h-mascot" />
       </div>
-      <p className="h-inst">{result.inst}</p>
-      {result.summary && <p className="h-sum">{result.summary}</p>}
-      {actions?.length > 0 && <ol className="jt-steps h-steps jam-steps">{actions.map((x) => <li key={x}>{x}</li>)}</ol>}
+      <Gauge level={result.level} />
     </section>
   )
 }
 
-export function Evidence({ text, result }) {
+export function Steps({ actions }) {
+  if (!actions?.length) return null
+  return (
+    <section className="jt-card jam-steps">
+      <h2>지금 할 일</h2>
+      <ol className="jt-steps">{actions.map((x) => <li key={x}>{x}</li>)}</ol>
+    </section>
+  )
+}
+
+export function Evidence({ text, result, at, source }) {
   return (
     <section className="jt-card jam-msg">
-      <h2>수상한 부분</h2>
+      <div className="jt-head"><h2>받은 문자</h2>{at && <span className="jt-meta-r">{clock(at)}{source ? `, ${source}` : ''}</span>}</div>
       <MarkedText text={text} ranges={result.ranges} />
-      {result.reasons.length > 0 && <ul className="jt-lines ev-reasons">{result.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
+      {result.reasons.length > 0 && (<>
+        <h3 className="jt-sub">수상한 점 {result.reasons.length}가지</h3>
+        <ul className="jt-lines ev-reasons">{result.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+      </>)}
     </section>
   )
 }
@@ -78,6 +112,17 @@ export function ElderHome() {
   const addRequest = useJamStore((s) => s.addRequest)
   const notice = useJamStore((s) => s.unreadNotice)
   const readNotice = useJamStore((s) => s.readNotice)
+  const meId = useJamStore((s) => s.me)
+  const allReq = useJamStore((s) => s.requests)
+  const mine = useMemo(() => allReq.filter((r) => r.personId === meId), [allReq, meId])
+  const meP = personOf(meId)
+  const weekAgo = Date.now() - 7 * 864e5
+  const week = mine.filter((r) => r.at >= weekAgo)
+  const stats = [
+    { k: '이번 주 확인', v: week.length },
+    { k: '위험 문자', v: week.filter((r) => r.result.level === 'danger').length },
+    { k: '가족 답장', v: week.filter((r) => r.family.status === 'replied').length }
+  ]
   const [text, setText] = useState('')
   const [source, setSource] = useState('붙여넣기')
   const [ocr, setOcr] = useState(null) // null | 진행률(0~1)
@@ -109,22 +154,36 @@ export function ElderHome() {
 
   return (
     <>
-      <AppBar title="잠깐" large />
+      <header className="jt-brand">
+        <h1 className="jt-logo"><Mascot level="ok" size={32} className="jt-logo-m" />잠깐</h1>
+        <button type="button" className="jt-bell" aria-label={notice ? '새 주의 문자 1건' : '알림'} onClick={() => notice && setNoticeOpen(true)}>
+          <Bell size={24} aria-hidden="true" />{notice && <span className="jt-bell-n">1</span>}
+        </button>
+      </header>
       <main id="main" className="mob-content jam-big">
+        <section className="jt-card jt-greet">
+          <div className="g-top">
+            <p className="g-hi">{meP?.name ? `${meP.name}님,` : ''}<br />누르기 전에<br />먼저 보여 주세요</p>
+            <Mascot level="danger" size={104} />
+          </div>
+          <dl className="jt-stats">
+            {stats.map((x) => <div key={x.k}><dt>{x.k}</dt><dd>{x.v}<small>건</small></dd></div>)}
+          </dl>
+        </section>
         {notice && (
           <List label="새 주의 문자">
-            <ListRow lead={<Megaphone size={24} className="text-primary" />} title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
+            <ListRow lead={<span className="jt-ico"><Megaphone size={20} /></span>} title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
           </List>
         )}
         <section className="jt-card">
           <label htmlFor="msg" className="jt-field-label">받은 문자</label>
-          <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={5} />
+          <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={4} />
+          <div className="jt-two">
+            <button type="button" className="jt-chipbtn" onClick={paste}><ClipboardPaste size={20} aria-hidden="true" />붙여넣기</button>
+            <button type="button" className="jt-chipbtn" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={20} aria-hidden="true" />사진으로</button>
+            <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
+          </div>
         </section>
-        <div className="jt-two">
-          <Button variant="tonal" onClick={paste}><ClipboardPaste size={22} aria-hidden="true" /> 붙여넣기</Button>
-          <Button variant="tonal" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={22} aria-hidden="true" /> 사진으로</Button>
-          <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
-        </div>
         {ocr !== null && (
           <div className="mob-stack" role="status">
             <Progress value={Math.round(ocr * 100)} label="사진 속 글자 읽는 중" />
@@ -136,7 +195,7 @@ export function ElderHome() {
           <h2>연습용 문자</h2>
           <List label="연습용 문자">
             {SAMPLES.slice(0, 6).concat(SAMPLES.slice(10)).map((s) => (
-              <ListRow key={s.id} title={s.title} chevron onClick={() => pick(s)} />
+              <ListRow key={s.id} title={s.title} subtitle={s.text.replace(/^\[Web발신\]\s*/, '').slice(0, 20) + '…'} chevron onClick={() => pick(s)} />
             ))}
           </List>
         </section>
@@ -190,7 +249,7 @@ export function ElderResult() {
   const fam = me?.family
   const familyRow = fam && req.family.status !== 'none' && (
     <List label="가족 답장">
-      <ListRow lead={<MessageCircleReply size={24} />}
+      <ListRow lead={<span className="jt-ico"><MessageCircleReply size={20} /></span>}
         title={req.family.status === 'replied' ? `${fam.rel}: ${req.family.reply}` : `${fam.rel}에게 보냈어요`}
         subtitle={req.family.status === 'replied' ? `${fam.name}님, ${ago(req.family.at)}` : '답장을 기다리는 중'} />
     </List>
@@ -203,12 +262,13 @@ export function ElderResult() {
         </Button>
       } />
       <main id="main" className="mob-content no-nav jam-big">
-        <Verdict result={r} actions={r.actions} />
+        <Verdict result={r} />
         {familyRow}
-        <Evidence text={req.text} result={r} />
+        <Steps actions={r.actions} />
+        <Evidence text={req.text} result={r} at={req.at} source={req.source} />
         <List label="전화와 신고">
-          {risky && <ListRow lead={<Phone size={24} />} title="118 상담 전화" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
-          <ListRow lead={<ShieldAlert size={24} />} title="이미 눌렀어요" chevron onClick={() => navigate('/m/e/done')} />
+          {risky && <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="118 상담 전화" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
+          <ListRow lead={<span className="jt-ico"><ShieldAlert size={20} /></span>} title="이미 눌렀어요" subtitle="상황별로 할 일" chevron onClick={() => navigate('/m/e/done')} />
         </List>
       </main>
       <div className="mob-h-bottom mob-bottom-action">
@@ -234,7 +294,7 @@ export function ElderHistory() {
         {list.length === 0 ? <EmptyState title="확인한 문자가 없어요" /> : (
           <List label="지난 확인">
             {list.map((r) => (
-              <ListRow key={r.id} title={r.result.summary || r.result.label} subtitle={r.family.status === 'replied' ? `${fam?.rel}: ${r.family.reply}` : ago(r.at)}
+              <ListRow key={r.id} lead={<Mascot level={r.result.level} size={44} />} title={r.result.summary || r.result.label} subtitle={r.family.status === 'replied' ? `${fam?.rel}: ${r.family.reply}` : ago(r.at)}
                 trailing={<LevelTag level={r.result.level} />} chevron onClick={() => navigate(`/m/e/check/${r.id}`)} />
             ))}
           </List>
@@ -254,12 +314,12 @@ export function ElderDone() {
       <main id="main" className="mob-content jam-big">
         <List label="어디까지 했나요">
           {DONE.map((x) => (
-            <ListRow key={x.id} lead={x.tel === '112' ? <Phone size={24} /> : <Send size={24} />} title={x.title} chevron onClick={() => setSel(x.id)} />
+            <ListRow key={x.id} lead={<span className="jt-ico">{x.tel === '112' ? <Phone size={20} /> : <Send size={20} />}</span>} title={x.title} chevron onClick={() => setSel(x.id)} />
           ))}
         </List>
         <List label="전화 연결">
-          <ListRow lead={<Phone size={24} />} title="112 경찰" subtitle="돈을 보냈을 때" href="tel:112" />
-          <ListRow lead={<Phone size={24} />} title="118 한국인터넷진흥원" subtitle="링크를 눌렀거나 앱을 깔았을 때" href="tel:118" />
+          <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="112 경찰" subtitle="돈을 보냈을 때" href="tel:112" />
+          <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="118 한국인터넷진흥원" subtitle="링크를 눌렀거나 앱을 깔았을 때" href="tel:118" />
         </List>
       </main>
       <Sheet open={!!d} onClose={() => setSel(null)} title={d?.title || ''}>

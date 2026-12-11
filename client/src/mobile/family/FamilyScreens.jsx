@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Phone, Check, Ban, PhoneCall } from 'lucide-react'
 import { AppBar, Button, List, ListRow, EmptyState, useMobileToast } from '../ui.jsx'
 import useJamStore, { personOf } from '../../store/useJamStore.js'
-import { LevelTag, Verdict, Evidence, ago } from '../elder/ElderScreens.jsx'
+import { LevelTag, Verdict, Evidence, Mascot, ago } from '../elder/ElderScreens.jsx'
 
 const parentWord = (fam) => (fam?.rel === '손녀' ? '할머니' : '어머니')
 
@@ -17,7 +17,7 @@ export function FamilyHome() {
   const waiting = list.filter((r) => r.family.status === 'waiting')
   const done = list.filter((r) => r.family.status === 'replied')
   const row = (r) => (
-    <ListRow key={r.id} title={r.result.summary || r.result.label}
+    <ListRow key={r.id} lead={<Mascot level={r.result.level} size={44} />} title={r.result.summary || r.result.label}
       subtitle={r.family.status === 'replied' ? `보낸 답장: ${r.family.reply}` : ago(r.at)}
       trailing={<LevelTag level={r.result.level} />} chevron onClick={() => navigate(`/m/g/r/${r.id}`)} />
   )
@@ -35,7 +35,7 @@ export function FamilyHome() {
           <List label="답장한 요청">{done.map(row)}</List>
         </>)}
         <List label="전화">
-          <ListRow lead={<Phone size={22} />} title={`${parentWord(me.family)}께 전화`} subtitle={`${me.name}님 ${me.phone}`} href={`tel:${me.phone.replace(/-/g, '')}`} />
+          <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title={`${parentWord(me.family)}께 전화`} subtitle={`${me.name}님 ${me.phone}`} href={`tel:${me.phone.replace(/-/g, '')}`} />
         </List>
       </main>
     </>
@@ -68,7 +68,7 @@ export function FamilyRequest() {
       <main id="main" className="mob-content no-nav">
         <p className="jt-meta">{p.name}님이 {ago(req.at)} 보낸 확인 요청</p>
         <Verdict result={r} />
-        <Evidence text={req.text} result={r} />
+        <Evidence text={req.text} result={r} at={req.at} source={req.source} />
         <h2 className="jam-sec">{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : `${parentWord(p.family)}께 답장`}</h2>
         <div className="jt-replies">
           {REPLIES.map(({ key, icon: Icon, variant }) => (
