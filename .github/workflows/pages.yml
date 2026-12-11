@@ -25,6 +25,7 @@ jobs:
       - run: npm run build
         working-directory: client
       - run: cp client/dist/index.html client/dist/404.html
+      - run: for r in demo m m/e m/g console console/requests console/map console/people console/notice console/patterns console/data; do mkdir -p client/dist/$r && cp client/dist/index.html client/dist/$r/index.html; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: client/dist
