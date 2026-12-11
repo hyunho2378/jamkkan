@@ -1,25 +1,62 @@
-/* 잠깐 휴대폰 화면 추가 규칙. 값은 미리 모바일 토큰(tokens.css)과 같은 변수를 쓴다 */
-.jam-verdict { border-radius: var(--m-r-lg, 16px); padding: 20px; color: #fff; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--m-shadow-1); }
-.jam-verdict .v-label { font-size: 34px; line-height: 41px; font-weight: 800; }
-.jam-verdict .v-inst { font-size: 20px; line-height: 28px; font-weight: 700; }
-.jam-verdict .v-sum { font-size: 17px; line-height: 24px; opacity: .92; }
-.jam-msg { background: var(--m-page); border-radius: var(--m-r-md, 12px); padding: 16px; font-size: 19px; line-height: 30px; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
-.jam-msg mark { background: transparent; color: var(--m-red-strong); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.jam-msg mark.w { color: #C93400; }
-.jam-input { width: 100%; min-height: 180px; resize: vertical; border: 0; outline: none; background: var(--m-page); border-radius: var(--m-r-md, 12px); padding: 16px; font: inherit; font-size: 19px; line-height: 30px; color: var(--m-ink); box-shadow: var(--m-shadow-1); }
-.jam-input:focus-visible { box-shadow: 0 0 0 3px var(--m-blue); }
+/* 잠깐 휴대폰 화면 규칙. 크기와 간격은 모두 짝수(4의 배수 우선), 굵기는 400과 700, 생 블랙과 생 화이트 없음.
+   색은 파랑, 노랑, 빨강 세 계열과 무채색만 쓴다. 빨강은 위험 판정에만 쓴다 */
+.mob-root.mob-root.mob-root.mob-root {
+  --m-blue: #1F4FFF; --m-blue-strong: #1F4FFF; --m-blue-ink: #1F4FFF; --m-blue-soft: #FCFCFD;
+  --m-red: #DB1A24; --m-red-strong: #DB1A24; --m-red-soft: #FCFCFD;
+  --m-yellow: #FFC800;
+  --m-ink: #14161A; --m-ink-2: #3D424D; --m-ink-3: #5C6370; --m-ink-disabled: #8A909B;
+  --m-page: #FCFCFD; --m-canvas: #F4F5F7; --m-fill: #EBEDF0; --m-sep: #E6E8EC;
+  --m-on-primary: #FCFCFD; --m-on-danger: #FCFCFD; --m-inverse: #FCFCFD;
+  --m-shadow-1: 0 1px 2px rgba(20,22,26,0.06), 0 4px 12px rgba(20,22,26,0.06);
+  --m-shadow-2: 0 2px 4px rgba(20,22,26,0.06), 0 12px 32px rgba(20,22,26,0.12);
+  --t-display: 32px; --l-display: 40px; --w-display: 700;
+  --t-title: 22px; --l-title: 28px; --w-title: 700;
+  --t-headline: 18px; --l-headline: 26px; --w-headline: 700;
+  --t-body: 18px; --l-body: 26px;
+  --t-callout: 16px; --l-callout: 24px;
+  --t-sub: 16px; --l-sub: 22px;
+  --t-foot: 14px; --l-foot: 20px;
+  --t-label: 12px; --l-label: 16px; --w-label: 700;
+  --t-bar-title: 18px; --l-bar-title: 24px; --w-bar-title: 700;
+  --w-strong: 700;
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+  letter-spacing: -0.01em;
+}
+.mob-root.mob-root.mob-root.mob-root.text-large {
+  --t-display: 36px; --l-display: 44px;
+  --t-title: 24px; --l-title: 32px;
+  --t-headline: 22px; --l-headline: 30px;
+  --t-body: 22px; --l-body: 30px;
+  --t-callout: 20px; --l-callout: 28px;
+  --t-sub: 18px; --l-sub: 26px;
+  --t-foot: 18px; --l-foot: 24px;
+  --t-label: 14px; --l-label: 20px;
+  --t-bar-title: 20px; --l-bar-title: 28px;
+}
+.mob-root .mob-t-display { letter-spacing: -0.03em; font-weight: 800; }
+.mob-root .mob-t-title { letter-spacing: -0.02em; }
+.mob-root .mob-btn.size-sm { font-weight: 700; line-height: 20px; }
+.mob-root .mob-btn { letter-spacing: -0.01em; }
+
+.jam-verdict { border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--m-shadow-1); }
+.jam-verdict.on-dark { color: #FCFCFD; }
+.jam-verdict.on-light { color: #14161A; }
+.jam-verdict .v-label { font-size: 36px; line-height: 44px; font-weight: 800; letter-spacing: -0.03em; }
+.jam-verdict .v-inst { font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.jam-verdict .v-sum { font-size: 18px; line-height: 26px; font-weight: 400; }
+.jam-msg { background: var(--m-page); border-radius: 12px; padding: 16px; font-size: var(--t-callout); line-height: var(--l-callout); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; box-shadow: var(--m-shadow-1); }
+.jam-msg mark { background: var(--m-yellow); color: var(--m-ink); font-weight: 700; padding: 0 2px; border-radius: 4px; }
+.jam-msg mark.url { background: var(--m-red); color: #FCFCFD; }
+.jam-input { width: 100%; min-height: 176px; resize: none; border: 0; outline: none; background: var(--m-page); border-radius: 12px; padding: 16px; font: inherit; font-size: var(--t-body); line-height: var(--l-body); color: var(--m-ink); box-shadow: var(--m-shadow-1); }
+.jam-input:focus-visible { box-shadow: 0 0 0 2px var(--m-blue), var(--m-shadow-1); }
 .jam-input::placeholder { color: var(--m-ink-3); }
 .jam-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.jam-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
-.jam-steps { counter-reset: s; display: flex; flex-direction: column; gap: 0; }
-.jam-steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 8px; padding: 12px 16px; background: var(--m-page); font-size: 19px; line-height: 28px; word-break: keep-all; }
-.jam-steps li:first-child { border-radius: var(--m-r-md, 12px) var(--m-r-md, 12px) 0 0; }
-.jam-steps li:last-child { border-radius: 0 0 var(--m-r-md, 12px) var(--m-r-md, 12px); }
-.jam-steps li:only-child { border-radius: var(--m-r-md, 12px); }
+.jam-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 8px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; }
+.jam-steps { counter-reset: s; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: 12px; overflow: hidden; box-shadow: var(--m-shadow-1); }
+.jam-steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 16px; background: var(--m-page); font-size: var(--t-callout); line-height: var(--l-callout); color: var(--m-ink); word-break: keep-all; }
 .jam-steps li + li { box-shadow: inset 0 1px 0 var(--m-sep); }
-.jam-steps li::before { content: counter(s); display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 8px; background: var(--m-fill); font-size: 15px; font-weight: 800; margin-top: 0; }
-.jam-big .mob-t-body { font-size: 19px; line-height: 26px; }
-.jam-big .mob-t-callout { font-size: 16px; line-height: 22px; }
-.jam-reply { min-height: 56px; font-size: 19px; }
-.jam-progress { font-size: 15px; color: var(--m-ink-2); }
-@media (prefers-reduced-motion: reduce) { .jam-verdict { transition: none; } }
+.jam-steps li::before { content: counter(s); display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 8px; background: var(--m-ink); color: #FCFCFD; font-size: 14px; line-height: 20px; font-weight: 700; }
+.jam-reply { min-height: 56px; }
+.jam-progress { font-size: var(--t-foot); line-height: var(--l-foot); color: var(--m-ink-2); }
+.jam-sec { margin: 8px 4px 0; font-size: var(--t-headline); line-height: var(--l-headline); font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
+.jam-meta { margin: 0 4px; font-size: var(--t-foot); line-height: var(--l-foot); color: var(--m-ink-3); }

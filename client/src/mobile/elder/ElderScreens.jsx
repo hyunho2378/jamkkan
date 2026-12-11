@@ -12,9 +12,10 @@ import { STAFF } from '../../lib/jam/seed.js'
 
 export const LEVEL_BG = { danger: 'bg-level-danger', doubt: 'bg-level-doubt', care: 'bg-level-care', ok: 'bg-level-ok' }
 export const LEVEL_SHORT = { danger: '위험', doubt: '의심', care: '조심', ok: '안전' }
+export const LEVEL_FG = { danger: 'text-text-inverse', doubt: 'text-text-pri', care: 'text-text-pri', ok: 'text-text-inverse' }
 
 export function LevelTag({ level }) {
-  return <span className={clsx('jam-tag', LEVEL_BG[level])}>{LEVEL_SHORT[level]}</span>
+  return <span className={clsx('jam-tag', LEVEL_BG[level], LEVEL_FG[level])}>{LEVEL_SHORT[level]}</span>
 }
 
 export function ago(at, now = Date.now()) {
@@ -34,7 +35,7 @@ export function MarkedText({ text, ranges = [] }) {
     let k = 0
     rs.forEach((r, i) => {
       if (r.s > k) out.push(<span key={`t${i}`}>{text.slice(k, r.s)}</span>)
-      out.push(<mark key={`m${i}`} className={r.type === 'url' ? '' : 'w'}>{r.type === 'url' ? defang(text.slice(r.s, r.e)) : text.slice(r.s, r.e)}</mark>)
+      out.push(<mark key={`m${i}`} className={r.type === 'url' ? 'url' : ''}>{r.type === 'url' ? defang(text.slice(r.s, r.e)) : text.slice(r.s, r.e)}</mark>)
       k = r.e
     })
     if (k < text.length) out.push(<span key="end">{text.slice(k)}</span>)
@@ -45,7 +46,7 @@ export function MarkedText({ text, ranges = [] }) {
 
 export function Verdict({ result }) {
   return (
-    <section className={clsx('jam-verdict', LEVEL_BG[result.level])} aria-live="polite">
+    <section className={clsx('jam-verdict', LEVEL_BG[result.level], result.level === 'doubt' || result.level === 'care' ? 'on-light' : 'on-dark')} aria-live="polite">
       <p className="v-label">{result.label}</p>
       <p className="v-inst">{result.inst}</p>
       {result.summary && <p className="v-sum">{result.summary}</p>}
@@ -69,8 +70,8 @@ export function ElderHome() {
   const paste = async () => {
     try {
       const t = await navigator.clipboard.readText()
-      if (t) { setText(t); setSource('붙여넣기') } else toast('복사한 글자가 없어요')
-    } catch { toast('입력 칸을 길게 눌러 붙여 넣어 주세요') }
+      if (t) { setText(t); setSource('붙여넣기') } else toast('복사한 글자가 없어요.')
+    } catch { toast('입력 칸을 길게 눌러 붙여 넣어 주세요.') }
   }
   const onFile = async (e) => {
     const f = e.target.files?.[0]
@@ -79,8 +80,8 @@ export function ElderHome() {
     setOcr(0)
     try {
       const t = await readImage(f, (p) => setOcr(p))
-      if (t.trim()) { setText(t); setSource('화면 사진') } else toast('글자를 찾지 못했어요. 문자 부분만 크게 찍어 주세요')
-    } catch { toast('사진을 읽지 못했어요') }
+      if (t.trim()) { setText(t); setSource('화면 사진') } else toast('글자를 찾지 못했어요. 문자 부분만 크게 찍어 주세요.')
+    } catch { toast('사진을 읽지 못했어요.') }
     setOcr(null)
   }
   const check = () => {
@@ -91,7 +92,7 @@ export function ElderHome() {
 
   return (
     <>
-      <AppBar title="문자 확인" large />
+      <AppBar title="잠깐" large />
       <main id="main" className="mob-content jam-big">
         {notice && (
           <List label="새 안내">
@@ -108,18 +109,18 @@ export function ElderHome() {
         {ocr !== null && (
           <div className="mob-stack" role="status">
             <Progress value={Math.round(ocr * 100)} label="사진 속 글자 읽는 중" />
-            <p className="jam-progress">AI가 사진 속 글자를 읽는 중이에요</p>
+            <p className="jam-progress">AI가 사진 속 글자를 읽는 중이에요.</p>
           </div>
         )}
-        <Button block onClick={check} disabled={!text.trim() || ocr !== null}>확인하기</Button>
-        <h2 className="mob-section-title mob-t-title">예시 문자</h2>
-        <List label="예시 문자">
+        <Button block onClick={check} disabled={!text.trim() || ocr !== null}>문자 확인</Button>
+        <h2 className="jam-sec">연습용 문자</h2>
+        <List label="연습용 문자">
           {SAMPLES.slice(0, 6).concat(SAMPLES.slice(10)).map((s) => (
             <ListRow key={s.id} title={s.title} chevron onClick={() => pick(s)} />
           ))}
         </List>
       </main>
-      <Sheet open={noticeOpen} onClose={() => setNoticeOpen(false)} title={notice?.title || '안내'}>
+      <Sheet open={noticeOpen} onClose={() => setNoticeOpen(false)} title={notice?.title || '주의 문자'}>
         <p className="jam-msg">{notice?.body}</p>
         <Button block onClick={() => { readNotice(); setNoticeOpen(false) }}>알겠어요</Button>
       </Sheet>
@@ -158,7 +159,7 @@ export function ElderResult() {
     return (
       <>
         <AppBar title="확인 결과" onBack={() => navigate('/m/e')} />
-        <main id="main" className="mob-content"><EmptyState title="확인 기록이 없어요" action={<Button onClick={() => navigate('/m/e')}>문자 확인으로</Button>} /></main>
+        <main id="main" className="mob-content"><EmptyState title="확인 기록이 없어요" action={<Button onClick={() => navigate('/m/e')}>문자 확인 화면으로</Button>} /></main>
       </>
     )
   }
@@ -176,32 +177,32 @@ export function ElderResult() {
   return (
     <>
       <AppBar title="확인 결과" onBack={() => navigate('/m/e')} trailing={
-        <Button variant="plain" size="sm" onClick={() => { if (!speak(speech)) toast('이 휴대폰은 소리로 읽기를 지원하지 않아요') }} aria-pressed={on}>
+        <Button variant="plain" size="sm" onClick={() => { if (!speak(speech)) toast('이 휴대폰은 소리로 읽기를 지원하지 않아요.') }} aria-pressed={on}>
           {on ? <Square size={20} aria-hidden="true" /> : <Volume2 size={22} aria-hidden="true" />} {on ? '멈춤' : '듣기'}
         </Button>
       } />
       <main id="main" className="mob-content no-nav jam-big">
         <Verdict result={r} />
         {familyRow}
-        <h2 className="mob-section-title mob-t-title">받은 문자</h2>
+        <h2 className="jam-sec">받은 문자</h2>
         <MarkedText text={req.text} ranges={r.ranges} />
         {r.reasons.length > 0 && (<>
-          <h2 className="mob-section-title mob-t-title">이렇게 보여요</h2>
+          <h2 className="jam-sec">받은 문자에서 수상한 부분</h2>
           <ol className="jam-steps">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ol>
         </>)}
         {r.verify && (<>
-          <h2 className="mob-section-title mob-t-title">진짜인지 확인하는 방법</h2>
+          <h2 className="jam-sec">진짜인지 확인하는 방법</h2>
           <p className="jam-msg">{r.verify}</p>
         </>)}
-        <h2 className="mob-section-title mob-t-title">지금 할 일</h2>
+        <h2 className="jam-sec">지금 할 일</h2>
         <ol className="jam-steps">{r.actions.map((x) => <li key={x}>{x}</li>)}</ol>
-        <List label="더 하기">
-          {risky && <ListRow lead={<Phone size={24} />} title="118에 물어보기" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
+        <List label="전화와 신고">
+          {risky && <ListRow lead={<Phone size={24} />} title="118 상담 전화" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
           <ListRow lead={<ShieldAlert size={24} />} title="이미 눌렀어요" chevron onClick={() => navigate('/m/e/done')} />
         </List>
       </main>
       {fam && req.family.status === 'none' && (
-        <BottomAction primary={{ label: `${fam.rel}에게 보내기`, onClick: () => { sendToFamily(req.id); toast(`${fam.rel} ${fam.name}님에게 보냈어요`) } }} />
+        <BottomAction primary={{ label: `${fam.rel}에게 보내기`, onClick: () => { sendToFamily(req.id); toast(`${fam.rel} ${fam.name}님에게 보냈어요.`) } }} />
       )}
     </>
   )

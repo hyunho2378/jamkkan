@@ -104,7 +104,7 @@ struct FamilyDetailContent: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
-                    SectionTitle(text: "이렇게 보여요")
+                    SectionTitle(text: "받은 문자에서 수상한 부분")
                     Card { NumberedList(items: Array(r.analysis.reasons.prefix(3))) }
 
                     SectionTitle(text: "답장")

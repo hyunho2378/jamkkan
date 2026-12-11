@@ -2,11 +2,11 @@
 import clsx from 'clsx'
 
 const TONE = {
-  danger: 'bg-danger text-text-inverse',
+  danger: 'bg-signal text-text-pri',
   primary: 'bg-primary text-text-inverse',
   neutral: 'bg-mute text-text-pri'
 }
 
 export default function StatusChip({ tone = 'neutral', children, className }) {
-  return <span className={clsx('inline-flex h-6 items-center whitespace-nowrap rounded-md px-2.5 type-caption tabular-nums', TONE[tone], className)}>{children}</span>
+  return <span className={clsx('inline-flex h-6 items-center whitespace-nowrap rounded-[4px] px-2 type-caption tabular-nums', TONE[tone], className)}>{children}</span>
 }

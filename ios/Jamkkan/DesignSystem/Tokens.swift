@@ -18,25 +18,25 @@ extension Color {
 enum DS {
     enum Palette {
         /// 화면 바탕(iOS grouped background)
-        static let bgBase = Color(hex: 0xF2F2F7)
+        static let bgBase = Color(hex: 0xF4F5F7)
         /// 카드 면
-        static let bgSurface = Color(hex: 0xFFFFFF)
+        static let bgSurface = Color(hex: 0xFCFCFD)
         /// 누르기 전 보조 단추 면
-        static let bgFill = Color(hex: 0xE6ECFF)
-        static let textPrimary = Color(hex: 0x111114)
+        static let bgFill = Color(hex: 0xEBEDF0)
+        static let textPrimary = Color(hex: 0x14161A)
         /// 보조 글자. 흰 면 위 대비 9.7:1
-        static let textSecondary = Color(hex: 0x3A3A44)
-        static let textInverse = Color(hex: 0xFFFFFF)
-        static let primary = Color(hex: 0x1F5BFF)
-        static let primaryPressed = Color(hex: 0x0F43D6)
+        static let textSecondary = Color(hex: 0x3D424D)
+        static let textInverse = Color(hex: 0xFCFCFD)
+        static let primary = Color(hex: 0x1F4FFF)
+        static let primaryPressed = Color(hex: 0x1A42D9)
 
         // 판독 등급 색. 글자색은 각 면 위 대비 4.5:1 이상
-        static let danger = Color(hex: 0xE5122E)
-        static let doubt = Color(hex: 0xFFC400)
-        static let care = Color(hex: 0xFF7A00)
-        static let ok = Color(hex: 0x00873E)
+        static let danger = Color(hex: 0xDB1A24)
+        static let doubt = Color(hex: 0xFFC800)
+        static let care = Color(hex: 0xFFC800)
+        static let ok = Color(hex: 0x1F4FFF)
         /// 문자 표시: 위험한 주소는 빨간 면에 흰 글자, 재촉하는 말은 노란 면에 검은 글자
-        static let markWarn = Color(hex: 0xFFD21F)
+        static let markWarn = Color(hex: 0xFFC800)
     }
 
     /// 반경은 한 단계만 쓴다.
@@ -66,12 +66,12 @@ enum DS {
     enum Font {
         static let display = SwiftUI.Font.system(size: 36, weight: .heavy)
         static let title = SwiftUI.Font.system(size: 26, weight: .bold)
-        static let headline = SwiftUI.Font.system(size: 21, weight: .bold)
-        static let body = SwiftUI.Font.system(size: 19, weight: .regular)
-        static let bodyBold = SwiftUI.Font.system(size: 19, weight: .semibold)
-        static let input = SwiftUI.Font.system(size: 21, weight: .regular)
+        static let headline = SwiftUI.Font.system(size: 22, weight: .bold)
+        static let body = SwiftUI.Font.system(size: 20, weight: .regular)
+        static let bodyBold = SwiftUI.Font.system(size: 20, weight: .bold)
+        static let input = SwiftUI.Font.system(size: 22, weight: .regular)
         static let button = SwiftUI.Font.system(size: 20, weight: .bold)
-        static let caption = SwiftUI.Font.system(size: 16, weight: .medium)
+        static let caption = SwiftUI.Font.system(size: 16, weight: .bold)
     }
 
     /// 그림자 한 가지로 면을 띄운다(테두리 대신).

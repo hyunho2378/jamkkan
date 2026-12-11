@@ -27,11 +27,11 @@ export function FamilyHome() {
       <main id="main" className="mob-content no-nav">
         {list.length === 0 && <EmptyState title="받은 요청이 없어요" />}
         {waiting.length > 0 && (<>
-          <h2 className="mob-section-title mob-t-title">답장 기다리는 요청 {waiting.length}건</h2>
+          <h2 className="jam-sec">답장 기다리는 요청 {waiting.length}건</h2>
           <List label="답장 기다리는 요청">{waiting.map(row)}</List>
         </>)}
         {done.length > 0 && (<>
-          <h2 className="mob-section-title mob-t-title">답장한 요청</h2>
+          <h2 className="jam-sec">답장한 요청</h2>
           <List label="답장한 요청">{done.map(row)}</List>
         </>)}
         <List label="전화">
@@ -59,22 +59,22 @@ export function FamilyRequest() {
   const r = req.result
   const send = (k) => {
     reply(req.id, k)
-    toast(`${parentWord(p.family)}께 "${k}" 답장을 보냈어요`)
+    toast(`${parentWord(p.family)}께 답장을 보냈어요.`)
     if (k === '전화할게요') window.location.href = `tel:${p.phone.replace(/-/g, '')}`
   }
   return (
     <>
       <AppBar title="확인 요청" onBack={() => navigate('/m/g')} />
       <main id="main" className="mob-content no-nav">
-        <p className="mob-t-callout mob-pad">{p.name}님, {ago(req.at)}, {req.source}</p>
+        <p className="jam-meta">{p.name}님, {ago(req.at)}, {req.source}</p>
         <Verdict result={r} />
-        <h2 className="mob-section-title mob-t-title">받은 문자</h2>
+        <h2 className="jam-sec">받은 문자</h2>
         <MarkedText text={req.text} ranges={r.ranges} />
         {r.reasons.length > 0 && (<>
-          <h2 className="mob-section-title mob-t-title">이렇게 보여요</h2>
+          <h2 className="jam-sec">받은 문자에서 수상한 부분</h2>
           <ol className="jam-steps">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ol>
         </>)}
-        <h2 className="mob-section-title mob-t-title">{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : '답장 보내기'}</h2>
+        <h2 className="jam-sec">{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : '답장 보내기'}</h2>
         <div className="mob-stack">
           {REPLIES.map(({ key, icon: Icon, variant }) => (
             <Button key={key} block variant={req.family.reply === key ? 'filled' : variant} className="jam-reply" onClick={() => send(key)} aria-pressed={req.family.reply === key}>

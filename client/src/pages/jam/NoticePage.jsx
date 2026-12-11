@@ -38,8 +38,8 @@ export default function NoticePage() {
     toast(`${count}명에게 보냈어요`, 'success')
   }
   return (
-    <PageShell title="주의 안내 보내기" hideHeader>
-      <PageHeader title="주의 안내 보내기" />
+    <PageShell title="주의 문자 발송" hideHeader>
+      <PageHeader title="주의 문자 발송" />
       <div className="grid min-w-0 gap-10 cq-lg:grid-cols-[minmax(0,1fr)_340px] cq-xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="grid min-w-0 content-start gap-8">
           <Section title="받는 분">
@@ -50,21 +50,21 @@ export default function NoticePage() {
               })}
             </div>
           </Section>
-          <Section title="많이 도는 수법으로 쓰기">
+          <Section title="사기 문자 종류 선택">
             <div className="flex flex-wrap gap-2">
               {Object.entries(TEMPLATES).map(([k, t]) => (
                 <Button key={k} variant="secondary" size="sm" onClick={() => { setTitle(t.title); setBody(t.body) }}>{t.title}</Button>
               ))}
             </div>
           </Section>
-          <Section title="안내 내용">
+          <Section title="주의 문자 내용">
             <div className="grid gap-4">
               <Input label="제목" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={30} />
               <Textarea label="내용" rows={4} value={body} onChange={(e) => setBody(e.target.value)} maxLength={120} />
               <div><Button onClick={submit} disabled={!title.trim() || !body.trim()}>{count}명에게 보내기</Button></div>
             </div>
           </Section>
-          <Section title="보낸 안내" count={notices.length}>
+          <Section title="보낸 주의 문자" count={notices.length}>
             <InfoRows rows={notices.map((n) => ({ key: n.id, label: when(n.at), value: n.title, note: `${n.to === 'all' ? '전체' : n.to} ${n.count}명` }))} />
           </Section>
         </div>

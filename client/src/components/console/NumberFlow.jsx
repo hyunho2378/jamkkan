@@ -14,7 +14,7 @@ export default function NumberFlow({ items, label = '숫자 흐름', className, 
             {i > 0 && <span aria-hidden="true" className="absolute -left-6 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center text-text-sec"><ChevronRight size={20} /></span>}
             <p className="type-body-sm font-bold text-text-sec">{it.label}</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
-              <p className={clsx('tabular-nums type-title', it.tone === 'danger' ? 'text-danger-text' : 'text-text-pri')}>
+              <p className={clsx('tabular-nums type-title', it.tone === 'danger' ? 'text-primary-text' : 'text-text-pri')}>
                 {it.value}{it.unit}
               </p>
               {it.note && <p className="type-body-sm text-text-sec">{it.note}</p>}
@@ -31,7 +31,7 @@ export default function NumberFlow({ items, label = '숫자 흐름', className, 
           {i > 0 && <li aria-hidden="true" className="flex w-8 shrink-0 items-center justify-center text-text-sec"><ChevronRight size={22} /></li>}
           <li className="min-w-[9.5rem] flex-1 basis-40">
             <p className="type-body-sm font-bold text-text-sec">{it.label}</p>
-            <p className={clsx('tabular-nums type-title', it.tone === 'danger' ? 'text-danger-text' : 'text-text-pri')}>
+            <p className={clsx('tabular-nums type-title', it.tone === 'danger' ? 'text-primary-text' : 'text-text-pri')}>
               {it.value}{it.unit}
             </p>
             {it.note && <p className="type-body-sm text-text-sec">{it.note}</p>}

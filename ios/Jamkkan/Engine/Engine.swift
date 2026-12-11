@@ -66,7 +66,7 @@ enum Engine {
     static let cats: [Category] = [
         Category(key: "parcel", scam: "택배 사칭 문자", plain: "택배 안내", w: 20, min: 1, always: false,
                  pats: [re("택배|배송|송장|운송장|미배송|반송|물품|소포|우체국|대한통운|한진|롯데택배|로젠"), re("주소지?\\s*(?:확인|불일치|오류|변경)"), re("도착|주문하신")],
-                 verify: "보낸 쇼핑몰 앱의 주문내역이나 택배사 공식 앱에서 송장번호를 직접 조회해요. 주문한 적이 없다면 그대로 지워요."),
+                 verify: "보낸 쇼핑몰 앱의 주문내역이나 택배사 공식 앱에서 송장번호를 직접 조회해요. 주문한 적이 없다면 문자를 지워요."),
         Category(key: "traffic", scam: "교통 범칙금 사칭 문자", plain: "교통 안내", w: 30, min: 1, always: false,
                  pats: [re("범칙금|과태료"), re("교통|위반|단속|주정차|이파인|교통민원"), re("통지서|고지서|납부\\s*기한")],
                  verify: "주소창에 efine.go.kr을 직접 입력해 최근단속내역을 확인해요. 이파인 문자 통지에는 링크를 누르게 하는 기능이 없어요."),
@@ -81,7 +81,7 @@ enum Engine {
                         re("폰\\s*(?:이|이가)?\\s*(?:고장|액정|파손|깨)|액정|핸드폰\\s*(?:번호\\s*)?(?:바뀌|변경|고장|분실)|새\\s*번호|번호\\s*(?:바뀌|변경)|친구\\s*폰"),
                         re("대신\\s*(?:결제|입금|보내)|급하게\\s*(?:돈|부탁)|부탁(?:이|할)\\s*(?:있|게)|도와\\s*줘"),
                         re("상품권|기프트|핀\\s*번호")],
-                 verify: "문자를 보낸 번호가 아니라 원래 저장해 둔 번호로 직접 전화해요. 가능하면 영상통화로 얼굴을 확인해요."),
+                 verify: "원래 저장해 둔 번호로 직접 전화해요. 가능하면 영상통화로 얼굴을 확인해요."),
         Category(key: "ceremony", scam: "경조사 사칭 문자", plain: "경조사 안내", w: 25, min: 1, always: false,
                  pats: [re("부고|부음|별세|장례|빈소|모친상|부친상"), re("청첩장|결혼식|돌잔치|초대장|모바일\\s*초대")],
                  verify: "알려 준 분께 원래 알고 있던 번호로 직접 전화해 확인해요."),
@@ -105,7 +105,7 @@ enum Engine {
                  verify: "문자 링크 말고 평소 쓰던 앱을 직접 열어 알림과 로그인 기록을 확인해요."),
         Category(key: "prize", scam: "당첨 사칭 문자", plain: "이벤트 안내", w: 20, min: 1, always: false,
                  pats: [re("당첨|경품|추첨"), re("이벤트|쿠폰|상품권|무료\\s*(?:증정|지급)")],
-                 verify: "응모한 적이 없으면 그대로 지워요. 응모했다면 이벤트를 연 곳의 공식 앱에서 확인해요.")
+                 verify: "응모한 적이 없으면 문자를 지워요. 응모했다면 이벤트를 연 곳의 공식 앱에서 확인해요.")
     ]
     static let genericVerify = "문자에 적힌 주소와 전화번호 말고, 원래 알고 있던 공식 주소나 전화번호로 직접 확인해요."
 
@@ -271,19 +271,19 @@ enum Engine {
             switch kind {
             case .look: reasons.append("주소 \(host)는 공식 이름을 넣어 비슷하게 만든 주소로 보여요.")
             case .short: reasons.append("주소 \(host)는 짧게 줄인 주소라서 어디로 가는지 알 수 없어요.")
-            case .ip: reasons.append("이름 없이 숫자로만 된 주소(\(host))예요. 정상적인 기관은 이런 주소를 쓰지 않아요.")
+            case .ip: reasons.append("이름 없이 숫자로만 된 주소(\(host))예요. 정상적인 기관은 숫자로만 된 주소를 쓰지 않아요.")
             case let .tld(t): reasons.append("주소 끝 .\(t)는 일반 기관이 거의 쓰지 않는 끝말이에요.")
             case .unknown: reasons.append("주소 \(host)는 공식 주소 목록에 없어요.")
             case .official: reasons.append("주소 \(host)는 공식 주소로 보여요. 그래도 링크 대신 앱이나 직접 입력으로 열어요.")
             }
         }
-        if primary?.key == "family" { reasons.append("가족이나 지인을 부르며 급한 부탁을 해요. 문자를 보낸 번호가 아니라 원래 알던 번호로 확인해야 해요.") }
+        if primary?.key == "family" { reasons.append("가족이나 지인을 부르며 급한 부탁을 해요. 원래 알던 번호로 먼저 확인해야 해요.") }
         if primary?.key == "authority" { reasons.append("수사기관이라며 겁을 줘요. 문자에 적힌 번호로 연락하지 말고 직접 찾은 대표번호로 확인해요.") }
         if primary?.key == "invest" { reasons.append("수익을 내세워 대화방으로 불러요. 처음 보는 방은 들어가지 않아요.") }
         if urg > 0 { reasons.append("재촉하는 말(\(sUrg[0].t))이 들어 있어요. 서두르게 만들어 생각할 틈을 없애는 방식이에요.") }
-        if !sCred.isEmpty { reasons.append("개인정보(\(sCred[0].t))를 물어요. 문자 링크로는 이런 정보를 입력하지 않아요.") }
+        if !sCred.isEmpty { reasons.append("개인정보(\(sCred[0].t))를 물어요. 공공기관과 은행은 문자 링크로 개인정보를 받지 않아요.") }
         if !sRemote.isEmpty { reasons.append("원격으로 폰을 다루는 앱을 말해요. 정부기관과 금융회사는 문자나 전화로 원격제어 앱 설치를 요구하지 않아요.") }
-        if !sApp.isEmpty { reasons.append("앱 설치를 시켜요. 앱은 문자 링크가 아니라 공식 앱스토어에서만 받아요.") }
+        if !sApp.isEmpty { reasons.append("앱 설치를 시켜요. 앱은 공식 앱스토어에서만 받아요.") }
         if !sGift.isEmpty { reasons.append("상품권이나 핀 번호를 말해요. 상품권 번호는 한 번 알려 주면 되찾기 어려워요.") }
         if !sMsg.isEmpty { reasons.append("카카오톡 같은 대화방으로 옮겨 가자고 해요. 대화방에서 돈이나 정보를 요구하는 일이 많아요.") }
         if callbackAsk { reasons.append("문자에 적힌 전화번호(\(phonesBad[0].t))로 연락하라고 해요. 그 번호로는 걸지 않아요.") }

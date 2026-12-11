@@ -13,7 +13,7 @@ export default function LinkRow({ to, onClick, title, sub, value, tone, dense, c
         {sub && <span className="min-w-0 truncate type-body-sm text-text-sec tabular-nums">{sub}</span>}
       </span>
       <span className="flex shrink-0 items-center gap-2">
-        {value != null && <span className={clsx('type-body-strong tabular-nums', tone === 'danger' ? 'text-danger-text' : 'text-text-pri')}>{value}</span>}
+        {value != null && <span className={clsx('type-body-strong tabular-nums', tone === 'danger' ? 'text-primary-text' : 'text-text-pri')}>{value}</span>}
         <ChevronRight size={18} aria-hidden="true" className="-mr-[6px] w-[18px] shrink-0 text-text-sec" />
       </span>
     </>

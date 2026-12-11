@@ -8,7 +8,7 @@ export default function SummaryRows({ rows, className }) {
       {rows.filter(Boolean).map((r) => (
         <div key={r.key ?? r.label} className="flex min-h-9 items-baseline justify-between gap-4 py-1">
           <dt className="shrink-0 type-body-sm text-text-sec">{r.label}</dt>
-          <dd className={clsx('min-w-0 break-keep text-right type-body-strong tabular-nums', r.tone === 'danger' ? 'text-danger-text' : 'text-text-pri')}>
+          <dd className={clsx('min-w-0 break-keep text-right type-body-strong tabular-nums', r.tone === 'danger' ? 'text-primary-text' : 'text-text-pri')}>
             {r.value}
             {r.note && <span className="block type-meta font-normal text-text-sec">{r.note}</span>}
           </dd>

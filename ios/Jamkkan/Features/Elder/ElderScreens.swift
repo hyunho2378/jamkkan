@@ -55,7 +55,7 @@ struct CheckHomeContent: View {
                 Card {
                     ZStack(alignment: .topLeading) {
                         if router.draft.isEmpty {
-                            Text("받은 문자를 여기에 붙여 넣어요")
+                            Text("받은 문자를 길게 눌러 붙여 넣어요")
                                 .font(DS.Font.input)
                                 .foregroundStyle(DS.Palette.textSecondary)
                                 .padding(.top, 8)
@@ -83,7 +83,7 @@ struct CheckHomeContent: View {
                     .buttonStyle(BigButtonStyle(tone: .secondary))
 
                     PhotosPicker(selection: $photo, matching: .images) {
-                        Label("AI로 사진 읽기", systemImage: "camera.viewfinder")
+                        Label("사진으로", systemImage: "camera.viewfinder")
                     }
                     .buttonStyle(BigButtonStyle(tone: .secondary))
                 }
@@ -93,7 +93,7 @@ struct CheckHomeContent: View {
                     router.check(router.draft)
                 } label: {
                     ZStack {
-                        Text("확인하기").opacity(reading ? 0 : 1)
+                        Text("문자 확인").opacity(reading ? 0 : 1)
                         HStack(spacing: DS.Space.s) {
                             ProgressView().tint(DS.Palette.textInverse)
                             Text("사진 글자를 읽고 있어요")
@@ -104,7 +104,7 @@ struct CheckHomeContent: View {
                 .buttonStyle(BigButtonStyle())
                 .disabled(router.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || reading)
 
-                SectionTitle(text: "예시 문자")
+                SectionTitle(text: "연습용 문자")
                 Card(padding: 0) {
                     VStack(spacing: 0) {
                         ForEach(quick, id: \.self) { id in
@@ -118,7 +118,7 @@ struct CheckHomeContent: View {
                                             .foregroundStyle(DS.Palette.textPrimary)
                                         Spacer()
                                         Image(systemName: "arrow.up.doc")
-                                            .font(.system(size: 18, weight: .semibold))
+                                            .font(.system(size: 18, weight: .bold))
                                             .foregroundStyle(DS.Palette.primary)
                                     }
                                     .padding(.horizontal, DS.Space.l)
@@ -154,7 +154,7 @@ struct ResultView: View {
             }
         }
         .background(DS.Palette.bgBase)
-        .navigationTitle("판독 결과")
+        .navigationTitle("판정 결과")
         .inlineTitle()
         .onDisappear { Speaker.shared.stop() }
     }
@@ -205,7 +205,7 @@ struct ResultContent: View {
                             .textSelection(.enabled)
                     }
 
-                    SectionTitle(text: "이렇게 보여요").id("reasons")
+                    SectionTitle(text: "받은 문자에서 수상한 부분").id("reasons")
                     Card { NumberedList(items: a.reasons) }
 
                     SectionTitle(text: "진짜인지 확인하는 방법").id("verify")
@@ -222,7 +222,7 @@ struct ResultContent: View {
                     VStack(spacing: DS.Space.m) {
                         if a.tel, let url = URL(string: "tel:118") {
                             Link(destination: url) {
-                                Label("118에 물어보기", systemImage: "phone.fill")
+                                Label("118 상담 전화", systemImage: "phone.fill")
                             }
                             .buttonStyle(BigButtonStyle())
                         }
@@ -405,7 +405,7 @@ struct HistoryRow: View {
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(DS.Palette.textSecondary)
                 .padding(.top, 4)
         }

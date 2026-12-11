@@ -17,7 +17,7 @@
     --dur-sheet: 360ms;
   }
 
-  html { font-family: 'Pretendard GOV Variable', 'Pretendard GOV', 'Pretendard Variable', sans-serif; -webkit-font-smoothing: antialiased; }
+  html { font-family: 'Pretendard Variable', Pretendard, sans-serif; -webkit-font-smoothing: antialiased; }
   body { @apply bg-page text-text-pri; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
   code, kbd, .font-mono, .tabular-nums { overflow-wrap: anywhere; }
   h1, h2, h3, h4 { letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
@@ -73,23 +73,20 @@
   /* tokens.typography 와 1:1. 굵기 사다리 400 / 600 / 700 / 800. 500 은 쓰지 않는다(UI_PLAYBOOK 2.2) */
   /* KRDS 글자 스케일 전사(style_03 타이포그래피). 굵기 400, 700 두 가지. 줄 간격 150% 이상.
      display small 36/28, heading large 32/24, medium 24/22, small 19, xsmall 17, body medium 17, small 15, xsmall 13 */
-  .type-display { font-size: 22px; font-weight: 700; letter-spacing: 0; line-height: 28px; }
-  .type-h1      { font-size: clamp(24px, 1.1vw + 18px, 32px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
-  .type-h2      { font-size: 28px; font-weight: 700; letter-spacing: 0; line-height: 36px; }
-  /* M3 title/large 22/28 (키트 M3/title/large). 섹션 제목 */
-  .type-title   { font-size: 22px; font-weight: 600; line-height: 28px; letter-spacing: 0; }
-  .type-h3      { font-size: 19px; font-weight: 700; line-height: 1.5; }
-  /* 숫자 강조 없음: 숫자와 단위는 같은 크기와 굵기. 제목급(22/28) 이하 */
-  .type-kpi     { font-size: 22px; font-weight: 700; letter-spacing: 0; line-height: 28px; font-variant-numeric: tabular-nums; }
+  .type-display { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 56px; }
+  .type-h1      { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 40px; }
+  .type-h2      { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 36px; }
+  .type-title   { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -0.02em; }
+  .type-h3      { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -0.02em; }
+  .type-kpi     { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 36px; font-variant-numeric: tabular-nums; }
   .type-kpi > span, .type-display > span { font-size: inherit; font-weight: inherit; line-height: inherit; }
-  .type-body    { font-size: 16px; font-weight: 400; line-height: 24px; }
-  .type-body-sm { font-size: 14px; font-weight: 400; line-height: 20px; }
-  .type-caption { font-size: 13px; font-weight: 700; line-height: 1.5; }
-  /* 강조 텍스트. body small-bold, medium-bold */
-  .type-strong      { font-size: 14px; font-weight: 700; line-height: 20px; }
-  .type-body-strong { font-size: 16px; font-weight: 600; line-height: 24px; }
-  .type-meta    { font-size: 13px; font-weight: 400; line-height: 1.5; }
-  .type-count   { font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .type-body    { font-size: 16px; font-weight: 400; line-height: 26px; letter-spacing: -0.01em; }
+  .type-body-sm { font-size: 14px; font-weight: 400; line-height: 22px; letter-spacing: -0.005em; }
+  .type-caption { font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0; }
+  .type-strong      { font-size: 14px; font-weight: 700; line-height: 22px; letter-spacing: -0.005em; }
+  .type-body-strong { font-size: 16px; font-weight: 700; line-height: 26px; letter-spacing: -0.01em; }
+  .type-meta    { font-size: 12px; font-weight: 400; line-height: 18px; letter-spacing: 0; }
+  .type-count   { font-size: 10px; font-weight: 700; line-height: 12px; font-variant-numeric: tabular-nums; }
 
   /* DESIGN_DELTA.md 변경 4. press 피드백. 버튼 칩 클릭 카드에 붙인다.
      transition 을 여기서 통째로 선언한다. 컴포넌트가 transition-[...] 유틸을 또 붙이면

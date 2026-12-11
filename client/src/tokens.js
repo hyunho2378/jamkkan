@@ -14,56 +14,24 @@ const g = krds.gray
 const p = krds.primary
 const r = krds.point
 
+// 잠깐 색. 파랑, 노랑, 빨강 세 계열과 무채색만. 생 블랙과 생 화이트는 쓰지 않는다. 빨강은 위험 판정에만
+const ink = { 90: '#14161A', 70: '#3D424D', 60: '#5C6370', 50: '#6B7280', 30: '#C9CDD4', 20: '#DDE0E5', 10: '#EBEDF0', 5: '#F4F5F7', 0: '#FCFCFD' }
+const brand = { blue: '#1F4FFF', blueHover: '#1A42D9', yellow: '#FFC800', red: '#DB1A24' }
 export const colors = {
-  page: g[0],          // background.white
-  canvas: g[5],        // background.gray-subtler
-  mute: g[10],         // surface.gray-subtle
-  subtle: g[5],        // surface.gray-subtler
-
-  text: {
-    pri: g[90],        // text.basic
-    sec: g[70],        // text.subtle
-    meta: g[60],       // 보조 설명(7.0:1)
-    ter: g[50],        // 최소 대비 글자(4.6:1). 비활성 대신 쓰지 않는다
-    inverse: g[0]
-  },
-
-  primary: {
-    DEFAULT: p[50],    // border.primary, 주요 행동
-    hover: p[60],
-    soft: p[10],       // 선택 면. primary-subtler(5) 는 흰 바탕 위 경계가 안 읽혀 한 단계 올린다
-    line: p[20],
-    text: p[60]        // text.primary
-  },
-
-  line: {
-    sub: g[10],        // 카드 안 구분선
-    def: g[20],        // border.gray-light, divider.gray-light
-    strong: g[30]      // border.gray
-  },
-
-  // 위험과 부족. KRDS point 계열
-  danger:  { DEFAULT: r[50], strong: r[60], soft: r[5], text: r[60] },
-  // 이름만 남긴다. 값은 위험 빨강(warning) 과 무채색(success) 이다
-  // DEFAULT 는 막대, 아이콘, 상태 점 같은 비텍스트 그래픽에 쓴다. 흰 면과 회색 면 모두 3:1 이상인 HIG 고대비 값(플랫폼 AI 협업 툴 검토 반영)
-  // 주황 #C93400 흰 5.28, #F2F2F7 4.73, #E5E5EA 4.21. 초록 #008932 흰 4.54, #F2F2F7 4.07, #E5E5EA 3.62
-  warning: { DEFAULT: ios.orangeAccessible, soft: ios.fill, text: ios.label },
-  success: { DEFAULT: ios.greenAccessible, soft: ios.fill, text: ios.label },
-
-  // 잠깐 판독 등급. 면을 이 색으로 채우고 글자는 흰색(모두 흰 글자 대비 4.5:1 이상)
-  level: { danger: r[50], doubt: ios.orangeAccessible, care: p[50], ok: ios.greenAccessible },
-
-  // 문서함 종류 식별색(DAH Docs·Sheet·Form 규칙 준용: 흐린 틴트 금지, 진한 단색). 아이콘, 배지, 서식 카드 머리에만 쓴다
-  // 흰 글자 배지(11px 굵게)와 흰 면 위 글자 모두 4.5:1 이상이 되도록 HIG 고대비(Increased contrast, light) 값을 쓴다. 파랑 4.57, 초록 4.54, 보라 5.21
-  kind: { doc: ios.blueAccessible, sheet: ios.greenAccessible, form: ios.purpleAccessible },
-  chart: {
-    1: p[50],
-    2: g[70],
-    3: g[50],
-    4: g[40],
-    heat: { 1: p[20], 2: p[30], 3: p[40], 4: p[50] },
-    heatDanger: { 1: r[10], 2: r[30], 3: r[50], 4: r[60] }
-  }
+  page: ink[0],
+  canvas: ink[5],
+  mute: ink[10],
+  subtle: ink[5],
+  text: { pri: ink[90], sec: ink[70], meta: ink[60], ter: ink[50], inverse: ink[0] },
+  primary: { DEFAULT: brand.blue, hover: brand.blueHover, soft: ink[10], line: ink[20], text: brand.blue },
+  signal: { DEFAULT: brand.yellow },
+  line: { sub: ink[10], def: ink[20], strong: ink[30] },
+  danger: { DEFAULT: brand.red, strong: brand.red, soft: ink[5], text: brand.red },
+  warning: { DEFAULT: brand.yellow, soft: ink[10], text: ink[90] },
+  success: { DEFAULT: brand.blue, soft: ink[10], text: ink[90] },
+  level: { danger: brand.red, doubt: brand.yellow, care: brand.yellow, ok: brand.blue },
+  kind: { doc: brand.blue, sheet: brand.blue, form: brand.blue },
+  chart: { 1: brand.blue, 2: ink[90], 3: ink[60], 4: ink[30], heat: { 1: ink[20], 2: ink[30], 3: brand.blue, 4: brand.blue }, heatDanger: { 1: ink[20], 2: brand.yellow, 3: brand.red, 4: brand.red } }
 }
 
 // prefers-contrast: more 에서 교체하는 값. index.css @media 에서 CSS 변수로 덮는다

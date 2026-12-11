@@ -42,7 +42,7 @@ export default function AdminLayout() {
   useEffect(() => { mainRef.current?.scrollTo(0, 0) }, [pathname])
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-mute" style={{ '--admin-gutter': `${gutter}px` }}>
+    <div className="flex h-dvh overflow-hidden bg-canvas" style={{ '--admin-gutter': `${gutter}px` }}>
       {/* KWCAG 반복 영역 건너뛰기(회신 R14 지침 자체 점검) */}
       <a href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-text-pri focus:px-4 focus:py-2 focus:font-bold focus:text-text-inverse">본문 바로가기</a>
       {isDesktop && (
@@ -54,7 +54,7 @@ export default function AdminLayout() {
         <Topbar isDesktop={isDesktop} panelOpen={panelOpen} onTogglePanel={() => setPanelOpen((o) => !o)} />
         {!isDesktop && !bannerDismissed && (
           <div className="flex items-center gap-2 px-4 pb-2 text-text-sec">
-            <p className="min-w-0 flex-1 type-caption">생활지원사 화면은 컴퓨터에서 쓰기 편해요</p>
+            <p className="min-w-0 flex-1 type-caption">생활지원사 화면은 컴퓨터에서 쓰기 편해요.</p>
             <IconButton size="sm" aria-label="안내 닫기" onClick={dismissBanner} className="text-text-sec">
               <X size={16} aria-hidden="true" />
             </IconButton>

@@ -7,13 +7,6 @@ import { CATS, SAMPLES, analyze } from '../../lib/jam/engine.js'
 import { personOf, when, DAY } from '../../lib/jam/select.js'
 import { Marked } from './JamParts.jsx'
 
-const SOURCES = [
-  '출처: 경찰청 교통민원24, 사칭 문자사기 주의(2026. 11. 2.)',
-  '출처: 한국인터넷진흥원, 스미싱 문자 신고 및 확인 방법(2025. 12. 9.)',
-  '출처: 국민건강보험공단, 공단 사칭 범죄 주의 안내',
-  '출처: 금융위원회, 스미싱 피해 예방수칙(2025. 1. 20.)'
-]
-
 export default function PatternsPage() {
   const requests = useJamStore((s) => s.requests)
   const from = Date.now() - 7 * DAY
@@ -27,24 +20,21 @@ export default function PatternsPage() {
   const recent = requests.filter((r) => r.result.category === sel && r.result.level !== 'ok').slice(0, 6)
   const items = ordered.map((k) => ({ id: k, title: CATS[k].scam, sub: CATS[k].plain, trailing: `${countOf(k)}건` }))
   return (
-    <PageShell title="수법 사전" hideHeader>
-      <PageHeader title="수법 사전" meta={`${keys.length}가지`} />
-      <ListDetail items={items} selectedId={sel} onSelect={setSel} listLabel="수법">
+    <PageShell title="사기 문자 종류" hideHeader>
+      <PageHeader title="사기 문자 종류" meta={null} />
+      <ListDetail items={items} selectedId={sel} onSelect={setSel} listLabel="사기 문자 종류">
         <DetailSection title={c.scam}>
           <p className="type-body text-text-pri">{c.verify}</p>
         </DetailSection>
         {sample && (
-          <DetailSection title="예시 문자">
+          <DetailSection title="사기 문자 내용">
             <Marked text={sample.text} ranges={sr.ranges} />
           </DetailSection>
         )}
-        <DetailSection title="최근 받은 문자">
-          {recent.length === 0 ? <p className="type-body text-text-sec">최근 기록 없음</p> : (
+        <DetailSection title="담당 어르신이 받은 같은 종류 문자">
+          {recent.length === 0 ? <p className="type-body text-text-sec">담당 어르신이 받은 기록이 없어요.</p> : (
             <ul className="-mx-3">{recent.map((r) => { const p = personOf(r.personId); return <li key={r.id}><LinkRow dense to={`/console/requests/${r.id}`} title={p.name} sub={`${p.dong}, ${when(r.at)}`} /></li> })}</ul>
           )}
-        </DetailSection>
-        <DetailSection title="출처">
-          <ul className="flex flex-col gap-1">{SOURCES.map((s) => <li key={s} className="type-body-sm text-text-sec">{s}</li>)}</ul>
         </DetailSection>
       </ListDetail>
     </PageShell>

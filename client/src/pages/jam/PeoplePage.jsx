@@ -20,7 +20,7 @@ export default function PeoplePage() {
   const sorted = [...PEOPLE].sort((a, b) => stat(b).todo - stat(a).todo || stat(b).risky - stat(a).risky)
   const items = sorted.map((p) => {
     const s = stat(p)
-    return { id: p.id, icon: <span className="type-strong">{p.name.slice(0, 1)}</span>, title: `${p.name}(${p.age}세)`, sub: `${p.dong}, ${p.family ? `${p.family.rel} 연결` : '가족 연결 없음'}`, trailing: s.todo ? `챙길 ${s.todo}건` : `위험 ${s.risky}건` }
+    return { id: p.id, icon: <span className="type-strong">{p.name.slice(0, 1)}</span>, title: `${p.name}(${p.age}세)`, sub: `${p.dong}, ${p.family ? `${p.family.rel} 연결` : '가족 연결 없음'}`, trailing: s.todo ? `직접 확인 ${s.todo}건` : `위험 ${s.risky}건` }
   })
   const p = PEOPLE.find((x) => x.id === id) || sorted[0]
   const s = stat(p)
@@ -34,11 +34,11 @@ export default function PeoplePage() {
             { label: '사는 곳', value: `동해시 ${p.dong}`, note: p.alone ? '혼자 사심' : '가족과 함께 사심' },
             { label: '연락처', value: p.phone },
             { label: '가족', value: p.family ? `${p.family.rel} ${p.family.name}` : '연결 없음', note: p.family?.phone },
-            { label: '확인한 문자', value: `${s.all}건`, note: `위험과 의심 ${s.risky}건` }
+            { label: '확인한 문자', value: `${s.all}건`, note: `위험이나 의심 판정 ${s.risky}건` }
           ]} />
         </DetailSection>
         <DetailSection title="확인 기록">
-          {s.rs.length === 0 ? <p className="type-body text-text-sec">기록 없음</p> : (
+          {s.rs.length === 0 ? <p className="type-body text-text-sec">확인한 문자가 없어요.</p> : (
             <ul className="-mx-3">
               {s.rs.map((r) => <li key={r.id} className="flex items-center gap-2"><LevelChip level={r.result.level} className="ml-3" /><LinkRow dense className="flex-1" to={`/console/requests/${r.id}`} title={when(r.at)} sub={r.result.catScam || r.result.label} value={staffWord(r)} /></li>)}
             </ul>

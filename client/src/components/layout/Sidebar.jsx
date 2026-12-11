@@ -22,16 +22,16 @@ export function SideNav({ collapsed = false, onNavigate, showHeader = true }) {
     const active = current?.key === m.key || (m.to && !m.match && pathname === m.to)
     const cls = clsx('relative flex min-h-9 items-center rounded-lg [@media(min-height:800px)]:min-h-10 transition-colors duration-fast',
       collapsed ? 'justify-center px-0' : 'gap-2 px-3',
-      active ? 'bg-subtle text-text-pri' : 'text-text-sec hover:bg-subtle hover:text-text-pri')
-    const badgeLabel = `챙길 요청 ${pending}건`
+      active ? 'bg-page text-text-pri shadow-sm' : 'text-text-sec hover:bg-mute hover:text-text-pri')
+    const badgeLabel = `생활지원사가 확인할 요청 ${pending}건`
     const inner = (
       <>
-        <m.Icon size={20} aria-hidden="true" className={clsx('shrink-0', active ? 'text-text-pri' : 'text-text-meta')} />
+        <m.Icon size={20} aria-hidden="true" className={clsx('shrink-0', active ? 'text-primary' : 'text-text-meta')} />
         {!collapsed && <span className={clsx('min-w-0 flex-1 whitespace-nowrap type-body-sm', active && 'font-bold')}>{m.label}</span>}
         {m.queue && pending > 0 && (
           <span
             title={badgeLabel} aria-label={badgeLabel}
-            className={clsx('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-text-pri px-1.5 type-count text-text-inverse', collapsed && 'absolute right-2 top-1.5')}
+            className={clsx('inline-flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-text-pri px-1.5 type-count text-text-inverse', collapsed && 'absolute right-2 top-1.5')}
           >{pending}</span>
         )}
       </>

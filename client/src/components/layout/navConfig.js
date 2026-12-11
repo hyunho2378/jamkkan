@@ -2,16 +2,16 @@
 import { BarChart3, BookOpenText, Inbox, LayoutDashboard, LayoutGrid, MapPinned, Megaphone, Archive, Smartphone, UsersRound, PlayCircle } from 'lucide-react'
 
 export const MAIN_NAV = [
-  { key: 'home', to: '/console', end: true, label: '오늘의 현황', Icon: LayoutDashboard, match: ['/console'], exact: true },
+  { key: 'home', to: '/console', end: true, label: '오늘 확인 현황', Icon: LayoutDashboard, match: ['/console'], exact: true },
   { key: 'requests', to: '/console/requests', label: '확인 요청함', Icon: Inbox, match: ['/console/requests'], queue: true },
-  { key: 'map', to: '/console/map', label: '동네 현황', Icon: MapPinned, match: ['/console/map'] },
+  { key: 'map', to: '/console/map', label: '동별 지도', Icon: MapPinned, match: ['/console/map'] },
   { key: 'people', to: '/console/people', label: '담당 어르신', Icon: UsersRound, match: ['/console/people'] },
-  { key: 'notice', to: '/console/notice', label: '주의 안내 보내기', Icon: Megaphone, match: ['/console/notice'] }
+  { key: 'notice', to: '/console/notice', label: '주의 문자 발송', Icon: Megaphone, match: ['/console/notice'] }
 ]
 
 export const SUB_NAV = [
-  { key: 'patterns', to: '/console/patterns', label: '수법 사전', Icon: BookOpenText, match: ['/console/patterns'] },
-  { key: 'data', to: '/console/data', label: '피해 통계', Icon: BarChart3, match: ['/console/data'] }
+  { key: 'patterns', to: '/console/patterns', label: '사기 문자 종류', Icon: BookOpenText, match: ['/console/patterns'] },
+  { key: 'data', to: '/console/data', label: '연령별 피해 통계', Icon: BarChart3, match: ['/console/data'] }
 ]
 
 export const PUBLIC_NAV = [

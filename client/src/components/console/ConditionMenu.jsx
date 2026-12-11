@@ -22,7 +22,7 @@ export default function ConditionMenu({ scenarios = [], value, onPick, items = [
     <div ref={root} className={clsx('relative', className)}>
       <button
         type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-10 max-w-full items-center gap-2 rounded-full bg-subtle px-4 type-body-sm text-text-pri hover:bg-mute"
+        className="inline-flex h-10 max-w-full items-center gap-2 rounded-lg bg-subtle px-4 type-body-sm text-text-pri hover:bg-mute"
       >
         <Layers size={16} aria-hidden="true" className="shrink-0" />
         <span className="shrink-0 text-text-sec">확산 조건</span>
