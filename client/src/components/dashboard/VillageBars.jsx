@@ -17,7 +17,7 @@ export default function VillageBars({ rows, className = 'h-[140px] cq-2xl:h-[264
             <div className={clsx('flex w-full flex-col items-center justify-end', fill ? 'h-[140px] cq-xl:h-auto cq-xl:min-h-0 cq-xl:flex-1' : className)}>
               <div className="flex w-full flex-col items-center justify-end" style={{ height: r.value > 0 ? `${pct}%` : undefined, minHeight: r.value > 0 ? 32 : 4 }}>
                 {r.value > 0 && <span className={clsx('mb-1 type-meta tabular-nums', hot ? 'font-bold text-primary-text' : 'text-text-sec')}>{r.value}</span>}
-                <div className={clsx('min-h-1 w-7 flex-1 rounded-t-sm', hot ? 'bg-primary' : r.value > 0 ? 'bg-[#FFC9A6]' : 'bg-mute')} style={r.value > 0 ? undefined : { flex: 'none', height: 4 }} />
+                <div className={clsx('min-h-1 w-7 flex-1 rounded-t-sm', hot ? 'bg-[#E5560A]' : r.value > 0 ? 'bg-primary' : 'bg-mute')} style={r.value > 0 ? undefined : { flex: 'none', height: 4 }} />
               </div>
             </div>
             <span className="mt-2 w-full break-keep text-center type-meta text-text-sec">{shortName(r.name)}</span>

@@ -35,9 +35,9 @@ export default function Button({
       {...named}
       {...rest}
     >
-      {loading ? <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : leftIcon}
+      {loading ? <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : (children ? null : leftIcon)}
       {collapse ? <span className={SHOW[collapse]}>{children}</span> : children}
-      {!loading && rightIcon}
+      {!loading && !children && rightIcon}
     </As>
   )
 }

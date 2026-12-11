@@ -48,8 +48,8 @@ export function MobileStart() {
         <AppBar title="PAUSE" large />
         <main id="main" className="mob-content no-nav jam-big">
           <List label="화면 고르기">
-            <ListRow lead={<UserRound size={24} />} title="어르신 휴대폰" subtitle={`${me.dong} ${me.name}님`} chevron onClick={() => navigate('/m/e')} />
-            <ListRow lead={<UsersRound size={24} />} title="가족 휴대폰" subtitle={`${me.family.rel} ${me.family.name}님`} chevron onClick={() => navigate('/m/g')} />
+            <ListRow title="어르신 휴대폰" subtitle={`${me.dong} ${me.name}님`} chevron onClick={() => navigate('/m/e')} />
+            <ListRow title="가족 휴대폰" subtitle={`${me.family.rel} ${me.family.name}님`} chevron onClick={() => navigate('/m/g')} />
           </List>
         </main>
       </div>

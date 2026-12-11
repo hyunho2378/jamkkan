@@ -25,7 +25,7 @@ export default function DataPage() {
             label: String(r.year),
             bars: [
               { key: 's60', name: '60대', value: r.v[4], fill: 'fill-primary', dot: 'bg-primary' },
-              { key: 's70', name: '70대 이상', value: r.v[5], fill: 'fill-[#FFC9A6]', dot: 'bg-[#FFC9A6]' }
+              { key: 's70', name: '70대 이상', value: r.v[5], fill: 'fill-[#B83A00]', dot: 'bg-[#B83A00]' }
             ]
           }))} />
         </Section>

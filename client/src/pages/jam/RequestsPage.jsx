@@ -51,8 +51,8 @@ export default function RequestsPage() {
                   <p className="type-body text-text-pri">{req.staff.action} 완료, {when(req.staff.at)}</p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
-                    <Button as="a" href={`tel:${p.phone.replace(/-/g, '')}`} onClick={() => staffAction(req.id, '전화로 확인')}><Phone size={18} aria-hidden="true" /> 어르신께 전화 {p.phone}</Button>
-                    <Button variant="secondary" onClick={() => staffAction(req.id, '방문해서 확인')}><Home size={18} aria-hidden="true" /> 방문해서 확인</Button>
+                    <Button as="a" href={`tel:${p.phone.replace(/-/g, '')}`} onClick={() => staffAction(req.id, '전화로 확인')}>어르신께 전화 {p.phone}</Button>
+                    <Button variant="secondary" onClick={() => staffAction(req.id, '방문해서 확인')}>방문해서 확인</Button>
                     {p.family && <Button variant="ghost" as="a" href={`tel:${p.family.phone.replace(/-/g, '')}`}>{p.family.rel} {p.family.name}님께 전화</Button>}
                   </div>
                 )}

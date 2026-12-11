@@ -35,7 +35,7 @@ export function FamilyHome() {
           <List label="답장한 요청">{done.map(row)}</List>
         </>)}
         <List label="전화">
-          <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title={`${parentWord(me.family)}께 전화`} subtitle={`${me.name}님 ${me.phone}`} href={`tel:${me.phone.replace(/-/g, '')}`} />
+          <ListRow title={`${parentWord(me.family)}께 전화`} subtitle={`${me.name}님 ${me.phone}`} href={`tel:${me.phone.replace(/-/g, '')}`} />
         </List>
       </main>
     </>
@@ -73,7 +73,7 @@ export function FamilyRequest() {
         <div className="jt-replies">
           {REPLIES.map(({ key, icon: Icon, variant }) => (
             <Button key={key} block variant="tonal" className="jam-reply" onClick={() => send(key)} aria-pressed={req.family.reply === key}>
-              <Icon size={22} aria-hidden="true" /> {key}
+              {key}
             </Button>
           ))}
         </div>

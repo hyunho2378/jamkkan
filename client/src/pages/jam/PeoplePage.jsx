@@ -28,7 +28,7 @@ export default function PeoplePage() {
     <PageShell title="담당 어르신" hideHeader>
       <PageHeader title="담당 어르신" meta={`${PEOPLE.length}명`} />
       <ListDetail items={items} selectedId={p.id} onSelect={(x) => navigate(`/console/people/${x}`, { replace: true })} listLabel="담당 어르신">
-        <DetailSection title={`${p.name}님`} action={<Button as="a" href={`tel:${p.phone.replace(/-/g, '')}`}><Phone size={18} aria-hidden="true" /> 전화</Button>}>
+        <DetailSection title={`${p.name}님`} action={<Button as="a" href={`tel:${p.phone.replace(/-/g, '')}`}>전화</Button>}>
           <InfoRows rows={[
             { label: '나이', value: `${p.age}세` },
             { label: '사는 곳', value: `동해시 ${p.dong}`, note: p.alone ? '혼자 사심' : '가족과 함께 사심' },

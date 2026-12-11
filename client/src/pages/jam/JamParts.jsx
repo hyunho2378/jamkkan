@@ -39,7 +39,6 @@ export function VerdictBand({ result }) {
   const Icon = LEVEL_ICON[result.level]
   return (
     <div className="flex items-start gap-4">
-      <Icon size={40} strokeWidth={2} aria-hidden="true" className={clsx('shrink-0', LEVEL_TEXT[result.level])} />
       <div>
         <p className={clsx('type-h2', LEVEL_TEXT[result.level])}>{result.label}</p>
         <p className="mt-1 type-title text-text-pri">{result.inst}</p>

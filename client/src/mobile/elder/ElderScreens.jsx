@@ -77,7 +77,6 @@ export function Verdict({ result }) {
         </div>
         <Mascot level={result.level} size={112} className="h-mascot" />
       </div>
-      <Gauge level={result.level} />
     </section>
   )
 }
@@ -160,7 +159,7 @@ export function ElderHome() {
         </section>
         {notice && (
           <List label="새 주의 문자">
-            <ListRow lead={<span className="jt-ico"><Megaphone size={20} /></span>} title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
+            <ListRow title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
           </List>
         )}
         <section className="jt-card">
@@ -168,8 +167,8 @@ export function ElderHome() {
           <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={4} />
         </section>
         <div className="jt-two">
-          <button type="button" className="jt-chipbtn" onClick={paste}><ClipboardPaste size={22} aria-hidden="true" />문자 붙여넣기</button>
-          <button type="button" className="jt-chipbtn" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={22} aria-hidden="true" />캡처 사진 고르기</button>
+          <button type="button" className="jt-chipbtn" onClick={paste}>문자 붙여넣기</button>
+          <button type="button" className="jt-chipbtn" onClick={() => fileRef.current?.click()} disabled={ocr !== null}>캡처 사진 고르기</button>
           <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
         </div>
         {ocr !== null && (
@@ -237,7 +236,7 @@ export function ElderResult() {
   const fam = me?.family
   const familyRow = fam && req.family.status !== 'none' && (
     <List label="가족 답장">
-      <ListRow lead={<span className="jt-ico"><MessageCircleReply size={20} /></span>}
+      <ListRow
         title={req.family.status === 'replied' ? `${fam.rel}: ${req.family.reply}` : `${fam.rel}에게 보냈어요`}
         subtitle={req.family.status === 'replied' ? `${fam.name}님, ${ago(req.family.at)}` : '답장을 기다리는 중'} />
     </List>
@@ -246,7 +245,7 @@ export function ElderResult() {
     <>
       <AppBar title="확인 결과" onBack={() => navigate('/m/e')} trailing={
         <Button variant="plain" size="sm" onClick={() => { if (!speak(speech)) toast('이 휴대폰은 소리로 읽기를 지원하지 않아요.') }} aria-pressed={on}>
-          {on ? <Square size={20} aria-hidden="true" /> : <Volume2 size={22} aria-hidden="true" />} {on ? '멈춤' : '듣기'}
+          {on ? '멈춤' : '듣기'}
         </Button>
       } />
       <main id="main" className="mob-content no-nav jam-big">
@@ -255,8 +254,8 @@ export function ElderResult() {
         <Steps actions={r.actions} />
         <Evidence text={req.text} result={r} at={req.at} source={req.source} />
         <List label="전화와 신고">
-          {risky && <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="118 상담 전화" subtitle="한국인터넷진흥원 무료 상담" href="tel:118" />}
-          <ListRow lead={<span className="jt-ico"><ShieldAlert size={20} /></span>} title="이미 눌렀어요" subtitle="상황별로 할 일" chevron onClick={() => navigate('/m/e/done')} />
+          {risky && <ListRow title="118 상담 전화" subtitle="한국인터넷진흥원 무료 상담" href="tel:118" />}
+          <ListRow title="이미 눌렀어요" subtitle="상황별로 할 일" chevron onClick={() => navigate('/m/e/done')} />
         </List>
       </main>
       <div className="mob-h-bottom mob-bottom-action">
@@ -302,12 +301,12 @@ export function ElderDone() {
       <main id="main" className="mob-content jam-big">
         <List label="어디까지 했나요">
           {DONE.map((x) => (
-            <ListRow key={x.id} lead={<span className="jt-ico">{x.tel === '112' ? <Phone size={20} /> : <Send size={20} />}</span>} title={x.title} chevron onClick={() => setSel(x.id)} />
+            <ListRow key={x.id} title={x.title} chevron onClick={() => setSel(x.id)} />
           ))}
         </List>
         <List label="전화 연결">
-          <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="112 경찰" subtitle="돈을 보냈을 때" href="tel:112" />
-          <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="118 한국인터넷진흥원" subtitle="링크를 눌렀거나 앱을 깔았을 때" href="tel:118" />
+          <ListRow title="112 경찰" subtitle="돈을 보냈을 때" href="tel:112" />
+          <ListRow title="118 한국인터넷진흥원" subtitle="링크를 눌렀거나 앱을 깔았을 때" href="tel:118" />
         </List>
       </main>
       <Sheet open={!!d} onClose={() => setSel(null)} title={d?.title || ''}>
