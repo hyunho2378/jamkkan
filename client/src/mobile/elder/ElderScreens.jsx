@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import clsx from 'clsx'
-import { Camera, ClipboardPaste, Megaphone, MessageCircleReply, Phone, Send, Volume2, Square, ShieldAlert } from 'lucide-react'
+import { Camera, ClipboardPaste, Megaphone, MessageCircleReply, Phone, Send, Volume2, Square, ShieldAlert, Siren, ShieldCheck } from 'lucide-react'
 import { AppBar, Button, List, ListRow, Sheet, BottomAction, EmptyState, useMobileToast, Progress } from '../ui.jsx'
 import useJamStore, { personOf } from '../../store/useJamStore.js'
 import { SAMPLES, DONE, defang } from '../../lib/jam/engine.js'
@@ -12,10 +12,9 @@ import { STAFF } from '../../lib/jam/seed.js'
 
 export const LEVEL_BG = { danger: 'bg-level-danger', doubt: 'bg-level-doubt', care: 'bg-level-care', ok: 'bg-level-ok' }
 export const LEVEL_SHORT = { danger: '위험', doubt: '의심', care: '조심', ok: '안전' }
-export const LEVEL_FG = { danger: 'text-text-inverse', doubt: 'text-text-pri', care: 'text-text-pri', ok: 'text-text-inverse' }
 
 export function LevelTag({ level }) {
-  return <span className={clsx('jam-tag', LEVEL_BG[level], LEVEL_FG[level])}>{LEVEL_SHORT[level]}</span>
+  return <span className={clsx('jt-level', level)}>{LEVEL_SHORT[level]}</span>
 }
 
 export function ago(at, now = Date.now()) {
@@ -41,16 +40,31 @@ export function MarkedText({ text, ranges = [] }) {
     if (k < text.length) out.push(<span key="end">{text.slice(k)}</span>)
     return out
   }, [text, ranges])
-  return <p className="jam-msg">{parts}</p>
+  return <p className="jt-msg">{parts}</p>
 }
 
-export function Verdict({ result }) {
+const LEVEL_ICON = { danger: Siren, doubt: ShieldAlert, care: ShieldAlert, ok: ShieldCheck }
+
+// 판정 머리. 토스 사기 의심 사이렌 시트처럼 아이콘, 판정, 할 일, 받은 문자 순서
+export function Verdict({ result, text }) {
+  const Icon = LEVEL_ICON[result.level]
   return (
-    <section className={clsx('jam-verdict', LEVEL_BG[result.level], result.level === 'doubt' || result.level === 'care' ? 'on-light' : 'on-dark')} aria-live="polite">
-      <p className="v-label">{result.label}</p>
-      <p className="v-inst">{result.inst}</p>
-      {result.summary && <p className="v-sum">{result.summary}</p>}
-    </section>
+    <>
+      <section className="jt-hero jam-verdict" aria-live="polite">
+        <div className="h-row">
+          <Icon className={clsx('h-icon', result.level)} strokeWidth={2.4} aria-hidden="true" />
+          <p className={clsx('h-label', result.level)}>{result.label}</p>
+        </div>
+        <p className="h-inst">{result.inst}</p>
+        {result.summary && <p className="h-sum">{result.summary}</p>}
+      </section>
+      {text && (
+        <section className="jt-card">
+          <h2>받은 문자</h2>
+          <MarkedText text={text} ranges={result.ranges} />
+        </section>
+      )}
+    </>
   )
 }
 
@@ -95,13 +109,14 @@ export function ElderHome() {
       <AppBar title="잠깐" large />
       <main id="main" className="mob-content jam-big">
         {notice && (
-          <List label="새 안내">
-            <ListRow lead={<Megaphone size={24} className="text-level-danger" />} title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
+          <List label="새 주의 문자">
+            <ListRow lead={<Megaphone size={24} className="text-primary" />} title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
           </List>
         )}
-        <label htmlFor="msg" className="mob-sr-only">받은 문자</label>
-        <textarea id="msg" className="jam-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} placeholder="받은 문자를 여기에 붙여 넣어요" rows={6} />
-        <div className="jam-two">
+        <section className="jt-card">
+        <label htmlFor="msg" className="jt-field-label">받은 문자</label>
+        <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={6} />
+        <div className="jt-two">
           <Button variant="tonal" onClick={paste}><ClipboardPaste size={22} aria-hidden="true" /> 붙여넣기</Button>
           <Button variant="tonal" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={22} aria-hidden="true" /> 사진으로</Button>
           <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
@@ -109,10 +124,11 @@ export function ElderHome() {
         {ocr !== null && (
           <div className="mob-stack" role="status">
             <Progress value={Math.round(ocr * 100)} label="사진 속 글자 읽는 중" />
-            <p className="jam-progress">AI가 사진 속 글자를 읽는 중이에요.</p>
+            <p className="jt-progress">AI가 사진 속 글자를 읽는 중이에요.</p>
           </div>
         )}
         <Button block onClick={check} disabled={!text.trim() || ocr !== null}>문자 확인</Button>
+        </section>
         <h2 className="jam-sec">연습용 문자</h2>
         <List label="연습용 문자">
           {SAMPLES.slice(0, 6).concat(SAMPLES.slice(10)).map((s) => (
@@ -121,7 +137,7 @@ export function ElderHome() {
         </List>
       </main>
       <Sheet open={noticeOpen} onClose={() => setNoticeOpen(false)} title={notice?.title || '주의 문자'}>
-        <p className="jam-msg">{notice?.body}</p>
+        <p className="jt-msg">{notice?.body}</p>
         <Button block onClick={() => { readNotice(); setNoticeOpen(false) }}>알겠어요</Button>
       </Sheet>
     </>
@@ -182,28 +198,28 @@ export function ElderResult() {
         </Button>
       } />
       <main id="main" className="mob-content no-nav jam-big">
-        <Verdict result={r} />
+        <Verdict result={r} text={req.text} />
         {familyRow}
-        <h2 className="jam-sec">받은 문자</h2>
-        <MarkedText text={req.text} ranges={r.ranges} />
-        {r.reasons.length > 0 && (<>
-          <h2 className="jam-sec">받은 문자에서 수상한 부분</h2>
-          <ol className="jam-steps">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ol>
-        </>)}
-        {r.verify && (<>
-          <h2 className="jam-sec">진짜인지 확인하는 방법</h2>
-          <p className="jam-msg">{r.verify}</p>
-        </>)}
-        <h2 className="jam-sec">지금 할 일</h2>
-        <ol className="jam-steps">{r.actions.map((x) => <li key={x}>{x}</li>)}</ol>
+        {r.reasons.length > 0 && (
+          <section className="jt-card jam-msg">
+            <h2>수상한 이유</h2>
+            <ul className="jt-lines">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+          </section>
+        )}
+        <section className="jt-card jam-steps">
+          <h2>지금 할 일</h2>
+          <ol className="jt-steps">{r.actions.map((x) => <li key={x}>{x}</li>)}</ol>
+        </section>
         <List label="전화와 신고">
           {risky && <ListRow lead={<Phone size={24} />} title="118 상담 전화" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
           <ListRow lead={<ShieldAlert size={24} />} title="이미 눌렀어요" chevron onClick={() => navigate('/m/e/done')} />
         </List>
       </main>
-      {fam && req.family.status === 'none' && (
-        <BottomAction primary={{ label: `${fam.rel}에게 보내기`, onClick: () => { sendToFamily(req.id); toast(`${fam.rel} ${fam.name}님에게 보냈어요.`) } }} />
-      )}
+      <div className="mob-h-bottom mob-bottom-action">
+        {fam && req.family.status === 'none'
+          ? <Button block onClick={() => { sendToFamily(req.id); toast(`${fam.rel} ${fam.name}님에게 보냈어요.`) }}>{fam.rel}에게 보내기</Button>
+          : <Button block onClick={() => navigate('/m/e')}>다른 문자 확인</Button>}
+      </div>
     </>
   )
 }
@@ -242,17 +258,17 @@ export function ElderDone() {
       <main id="main" className="mob-content jam-big">
         <List label="어디까지 했나요">
           {DONE.map((x) => (
-            <ListRow key={x.id} lead={x.tel === '112' ? <Phone size={24} className="text-level-danger" /> : <Send size={24} />} title={x.title} chevron onClick={() => setSel(x.id)} />
+            <ListRow key={x.id} lead={x.tel === '112' ? <Phone size={24} /> : <Send size={24} />} title={x.title} chevron onClick={() => setSel(x.id)} />
           ))}
         </List>
-        <List label="바로 전화">
+        <List label="전화 연결">
           <ListRow lead={<Phone size={24} />} title="112 경찰" subtitle="돈을 보냈을 때" href="tel:112" />
           <ListRow lead={<Phone size={24} />} title="118 한국인터넷진흥원" subtitle="링크를 눌렀거나 앱을 깔았을 때" href="tel:118" />
         </List>
       </main>
       <Sheet open={!!d} onClose={() => setSel(null)} title={d?.title || ''}>
-        {d && <ol className="jam-steps">{d.steps.map((x) => <li key={x}>{x}</li>)}</ol>}
-        {d && <a className={clsx('mob-btn v-filled size-md block', d.tel === '112' && 'v-danger')} href={`tel:${d.tel}`}>{d.telLabel}</a>}
+        {d && <ol className="jt-steps">{d.steps.map((x) => <li key={x}>{x}</li>)}</ol>}
+        {d && <a className="mob-btn v-filled size-md block" href={`tel:${d.tel}`}>{d.telLabel}</a>}
         <Button block variant="plain" onClick={() => setSel(null)}>닫기</Button>
       </Sheet>
     </>

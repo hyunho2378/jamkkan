@@ -15,7 +15,7 @@ const SIZE = {
 }
 const VARIANT = {
   primary: 'bg-primary text-text-inverse hover:bg-primary-hover',
-  secondary: 'bg-mute text-text-pri hover:bg-line-def',
+  secondary: 'bg-subtle text-primary-text hover:bg-mute',
   ghost: 'bg-transparent text-text-sec hover:bg-mute hover:text-text-pri',
   danger: 'bg-danger text-text-inverse hover:bg-danger-strong'
 }

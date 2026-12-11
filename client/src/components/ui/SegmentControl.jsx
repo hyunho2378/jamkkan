@@ -14,7 +14,7 @@ export default function SegmentControl({ items = [], value, onChange, label, cla
     refs.current[next]?.focus()
   }
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={clsx('inline-flex max-w-full flex-wrap rounded-sm bg-mute p-1 gap-1', className)}>
+    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={clsx('inline-flex max-w-full flex-wrap rounded-sm bg-subtle p-1 gap-1', className)}>
       {items.map((it, i) => {
         const active = it.value === value
         return (
@@ -22,7 +22,7 @@ export default function SegmentControl({ items = [], value, onChange, label, cla
             key={it.value} ref={(el) => { refs.current[i] = el }} type="button" role="radio" aria-checked={active}
             tabIndex={active ? 0 : -1} onClick={() => onChange?.(it.value)}
             className={clsx('pressable h-8 min-h-11 md:min-h-0 px-3 rounded-xs type-caption whitespace-nowrap',
-              active ? 'bg-page text-text-pri shadow-sm' : 'text-text-sec hover:text-text-pri')}
+              active ? 'bg-primary text-text-inverse' : 'text-text-pri hover:bg-mute')}
           >
             <span className="inline-flex items-center gap-1.5">{it.icon && <it.icon size={16} aria-hidden="true" className={it.iconClass} />}{it.label}</span>
           </button>

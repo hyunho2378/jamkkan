@@ -204,3 +204,6 @@ html[lang='ja'] .break-keep, html[lang='zh'] .break-keep { word-break: normal; l
 @media (prefers-reduced-motion: reduce) {
   .coach-dim, .coach-ring, .coach-bubble { transition: none; animation: none; }
 }
+
+/* 회색 면 대신 그림자로 구분: 흰 카드 */
+.bg-subtle { box-shadow: 0 1px 2px rgba(25, 31, 40, 0.06), 0 4px 16px rgba(25, 31, 40, 0.08); }

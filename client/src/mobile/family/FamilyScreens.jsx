@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Phone, Check, Ban, PhoneCall } from 'lucide-react'
 import { AppBar, Button, List, ListRow, EmptyState, useMobileToast } from '../ui.jsx'
 import useJamStore, { personOf } from '../../store/useJamStore.js'
-import { LevelTag, MarkedText, Verdict, ago } from '../elder/ElderScreens.jsx'
+import { LevelTag, Verdict, ago } from '../elder/ElderScreens.jsx'
 
 const parentWord = (fam) => (fam?.rel === '손녀' ? '할머니' : '어머니')
 
@@ -66,22 +66,24 @@ export function FamilyRequest() {
     <>
       <AppBar title="확인 요청" onBack={() => navigate('/m/g')} />
       <main id="main" className="mob-content no-nav">
-        <p className="jam-meta">{p.name}님, {ago(req.at)}, {req.source}</p>
-        <Verdict result={r} />
-        <h2 className="jam-sec">받은 문자</h2>
-        <MarkedText text={req.text} ranges={r.ranges} />
-        {r.reasons.length > 0 && (<>
-          <h2 className="jam-sec">받은 문자에서 수상한 부분</h2>
-          <ol className="jam-steps">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ol>
-        </>)}
-        <h2 className="jam-sec">{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : '답장 보내기'}</h2>
-        <div className="mob-stack">
+        <p className="jt-meta">{p.name}님이 {ago(req.at)} 보낸 확인 요청</p>
+        <Verdict result={r} text={req.text} />
+        {r.reasons.length > 0 && (
+          <section className="jt-card">
+            <h2>수상한 이유</h2>
+            <ul className="jt-lines">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
+          </section>
+        )}
+        <section className="jt-card">
+        <h2>{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : `${parentWord(p.family)}께 답장`}</h2>
+        <div className="jt-replies">
           {REPLIES.map(({ key, icon: Icon, variant }) => (
-            <Button key={key} block variant={req.family.reply === key ? 'filled' : variant} className="jam-reply" onClick={() => send(key)} aria-pressed={req.family.reply === key}>
+            <Button key={key} block variant="tonal" className="jam-reply" onClick={() => send(key)} aria-pressed={req.family.reply === key}>
               <Icon size={22} aria-hidden="true" /> {key}
             </Button>
           ))}
         </div>
+        </section>
       </main>
     </>
   )

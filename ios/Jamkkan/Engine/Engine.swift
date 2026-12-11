@@ -267,27 +267,32 @@ enum Engine {
         }
 
         // 이유 문장
-        for (kind, host) in notes {
+        // 주소 이유는 가장 뚜렷한 하나만 쓴다
+        func kindRank(_ k: NoteKind) -> Int {
+            switch k { case .look: 0; case .short: 1; case .ip: 2; case .tld: 3; case .unknown: 4; case .official: 5 }
+        }
+        let topNote = notes.enumerated().min(by: { (kindRank($0.element.0), $0.offset) < (kindRank($1.element.0), $1.offset) }).map { [$0.element] } ?? []
+        for (kind, host) in topNote {
             switch kind {
-            case .look: reasons.append("주소 \(host)는 공식 이름을 넣어 비슷하게 만든 주소로 보여요.")
-            case .short: reasons.append("주소 \(host)는 짧게 줄인 주소라서 어디로 가는지 알 수 없어요.")
-            case .ip: reasons.append("이름 없이 숫자로만 된 주소(\(host))예요. 정상적인 기관은 숫자로만 된 주소를 쓰지 않아요.")
-            case let .tld(t): reasons.append("주소 끝 .\(t)는 일반 기관이 거의 쓰지 않는 끝말이에요.")
-            case .unknown: reasons.append("주소 \(host)는 공식 주소 목록에 없어요.")
-            case .official: reasons.append("주소 \(host)는 공식 주소로 보여요. 그래도 링크 대신 앱이나 직접 입력으로 열어요.")
+            case .look: reasons.append("공식 기관 이름을 흉내 낸 주소(\(host))예요.")
+            case .short: reasons.append("어디로 가는지 숨긴 줄인 주소(\(host))예요.")
+            case .ip: reasons.append("기관이 쓰지 않는 숫자 주소(\(host))예요.")
+            case .tld: reasons.append("기관이 쓰지 않는 주소(\(host))예요.")
+            case .unknown: reasons.append("공식 주소 목록에 없는 주소(\(host))예요.")
+            case .official: reasons.append("공식 주소(\(host))예요. 그래도 앱으로 직접 여세요.")
             }
         }
-        if primary?.key == "family" { reasons.append("가족이나 지인을 부르며 급한 부탁을 해요. 원래 알던 번호로 먼저 확인해야 해요.") }
-        if primary?.key == "authority" { reasons.append("수사기관이라며 겁을 줘요. 문자에 적힌 번호로 연락하지 말고 직접 찾은 대표번호로 확인해요.") }
-        if primary?.key == "invest" { reasons.append("수익을 내세워 대화방으로 불러요. 처음 보는 방은 들어가지 않아요.") }
-        if urg > 0 { reasons.append("재촉하는 말(\(sUrg[0].t))이 들어 있어요. 서두르게 만들어 생각할 틈을 없애는 방식이에요.") }
-        if !sCred.isEmpty { reasons.append("개인정보(\(sCred[0].t))를 물어요. 공공기관과 은행은 문자 링크로 개인정보를 받지 않아요.") }
-        if !sRemote.isEmpty { reasons.append("원격으로 폰을 다루는 앱을 말해요. 정부기관과 금융회사는 문자나 전화로 원격제어 앱 설치를 요구하지 않아요.") }
-        if !sApp.isEmpty { reasons.append("앱 설치를 시켜요. 앱은 공식 앱스토어에서만 받아요.") }
-        if !sGift.isEmpty { reasons.append("상품권이나 핀 번호를 말해요. 상품권 번호는 한 번 알려 주면 되찾기 어려워요.") }
-        if !sMsg.isEmpty { reasons.append("카카오톡 같은 대화방으로 옮겨 가자고 해요. 대화방에서 돈이나 정보를 요구하는 일이 많아요.") }
-        if callbackAsk { reasons.append("문자에 적힌 전화번호(\(phonesBad[0].t))로 연락하라고 해요. 그 번호로는 걸지 않아요.") }
-        if let c = primary, !anyUrlBad, !strong, urg == 0 { reasons.append("주제는 \(c.plain) 같지만 링크와 요구가 없어서 위험 신호는 약해요.") }
+        if primary?.key == "family" { reasons.append("가족이나 지인인 척하며 돈을 부탁해요.") }
+        if primary?.key == "authority" { reasons.append("경찰이나 검찰이라며 겁을 줘요.") }
+        if primary?.key == "invest" { reasons.append("돈을 벌게 해 준다며 대화방으로 불러요.") }
+        if urg > 0 { reasons.append("\"\(sUrg[0].t)\"처럼 서두르게 하는 말이 있어요.") }
+        if !sCred.isEmpty { reasons.append("개인정보(\(sCred[0].t))를 달라고 해요.") }
+        if !sRemote.isEmpty { reasons.append("남이 폰을 조종하는 앱을 깔라고 해요.") }
+        if !sApp.isEmpty { reasons.append("문자 속 링크로 앱을 깔라고 해요.") }
+        if !sGift.isEmpty { reasons.append("상품권 번호를 보내 달라고 해요.") }
+        if !sMsg.isEmpty { reasons.append("카카오톡 대화방으로 옮기자고 해요.") }
+        if callbackAsk { reasons.append("문자 속 번호(\(phonesBad[0].t))로 전화하라고 해요.") }
+        if let c = primary, !anyUrlBad, !strong, urg == 0 { reasons.append("\(c.plain)처럼 보이지만 링크와 요구가 없어요.") }
 
         let level: Level = finalScore >= 70 ? .danger : finalScore >= 40 ? .doubt : finalScore >= 15 ? .care : .ok
         let summary: String
@@ -300,9 +305,9 @@ enum Engine {
         }
         let actions: [String]
         switch level {
-        case .danger, .doubt: actions = ["링크를 누르지 않고 답장이나 전화도 하지 않아요.", "가족에게 먼저 보여 줘요.", "스팸으로 신고하고 문자를 지워요. 118에 물어볼 수도 있어요."]
-        case .care: actions = ["아래 확인 방법으로 직접 확인해요.", "확인이 어려우면 가족에게 보여 줘요.", "확신이 없으면 링크를 누르지 않아요."]
-        case .ok: actions = ["링크가 있다면 누르기보다 앱이나 공식 주소로 열어요.", "모르는 요구가 나오면 그때 다시 확인해요."]
+        case .danger, .doubt: actions = ["링크를 누르지 마세요.", "답장이나 전화를 하지 마세요.", "가족에게 보여 주세요.", "스팸 신고 후 지우세요."]
+        case .care: actions = ["링크를 누르지 마세요.", "기관 앱이나 대표번호로 직접 확인하세요.", "헷갈리면 가족에게 보여 주세요."]
+        case .ok: actions = ["링크 대신 앱이나 공식 주소로 여세요.", "돈이나 개인정보를 달라고 하면 다시 확인하세요."]
         }
 
         return Analysis(
@@ -324,10 +329,10 @@ enum Engine {
 
     static func inst(_ l: Level) -> String {
         switch l {
-        case .danger: "누르지 말고 지워요."
-        case .doubt: "누르지 말고 가족에게 먼저 보여 줘요."
-        case .care: "링크 대신 직접 확인해요."
-        case .ok: "그래도 링크보다 앱이나 공식 주소로 직접 확인하면 가장 안전해요."
+        case .danger: "누르지 말고 지우세요."
+        case .doubt: "누르지 말고 가족에게 보여 주세요."
+        case .care: "링크 말고 직접 확인하세요."
+        case .ok: "링크 대신 앱으로 직접 여세요."
         }
     }
 

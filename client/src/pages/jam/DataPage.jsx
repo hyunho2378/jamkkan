@@ -40,7 +40,7 @@ export default function DataPage() {
               <thead><tr className="type-body-sm text-text-sec"><th className="py-2 pr-4 font-normal">연도</th>{AGE_KEYS.map((k) => <th key={k} className="py-2 pr-4 text-right font-normal">{k}</th>)}</tr></thead>
               <tbody>
                 {AGE_ROWS.map((r) => (
-                  <tr key={r.year} className="type-body text-text-pri odd:bg-subtle">
+                  <tr key={r.year} className="type-body text-text-pri">
                     <td className="py-2 pl-2 pr-4">{r.year}</td>
                     {r.v.map((n, i) => <td key={i} className={`py-2 pr-4 text-right ${i === 4 ? 'font-bold text-primary-text' : ''}`}>{fmt(n)}</td>)}
                   </tr>

@@ -151,33 +151,35 @@ function analyze(raw) {
   if (callbackAsk) phonesBad.forEach(function (m) { ranges.push({ s: m.s, e: m.e, type: 'warn' }); });
 
   // 이유 문장
-  urlNotes.forEach(function (n) {
-    if (n.kind === 'look') reasons.push('주소 ' + n.host + '는 공식 이름을 넣어 비슷하게 만든 주소로 보여요.');
-    else if (n.kind === 'short') reasons.push('주소 ' + n.host + '는 짧게 줄인 주소라서 어디로 가는지 알 수 없어요.');
-    else if (n.kind === 'ip') reasons.push('이름 없이 숫자로만 된 주소(' + n.host + ')예요. 정상적인 기관은 숫자로만 된 주소를 쓰지 않아요.');
-    else if (n.kind === 'tld') reasons.push('주소 끝 .' + n.tld + '는 일반 기관이 거의 쓰지 않는 끝말이에요.');
-    else if (n.kind === 'unknown') reasons.push('주소 ' + n.host + '는 공식 주소 목록에 없어요.');
-    else if (n.kind === 'official') reasons.push('주소 ' + n.host + '는 공식 주소로 보여요. 그래도 링크 대신 앱이나 직접 입력으로 열어요.');
+  // 주소 이유는 가장 뚜렷한 하나만 쓴다
+  var KIND_ORDER = ['look', 'short', 'ip', 'tld', 'unknown', 'official'];
+  urlNotes.slice().sort(function (x, y) { return KIND_ORDER.indexOf(x.kind) - KIND_ORDER.indexOf(y.kind); }).slice(0, 1).forEach(function (n) {
+    if (n.kind === 'look') reasons.push('공식 기관 이름을 흉내 낸 주소(' + n.host + ')예요.');
+    else if (n.kind === 'short') reasons.push('어디로 가는지 숨긴 줄인 주소(' + n.host + ')예요.');
+    else if (n.kind === 'ip') reasons.push('기관이 쓰지 않는 숫자 주소(' + n.host + ')예요.');
+    else if (n.kind === 'tld') reasons.push('기관이 쓰지 않는 주소(' + n.host + ')예요.');
+    else if (n.kind === 'unknown') reasons.push('공식 주소 목록에 없는 주소(' + n.host + ')예요.');
+    else if (n.kind === 'official') reasons.push('공식 주소(' + n.host + ')예요. 그래도 앱으로 직접 여세요.');
   });
-  if (primary === 'family') reasons.push('가족이나 지인을 부르며 급한 부탁을 해요. 원래 알던 번호로 먼저 확인해야 해요.');
-  if (primary === 'authority') reasons.push('수사기관이라며 겁을 줘요. 문자에 적힌 번호로 연락하지 말고 직접 찾은 대표번호로 확인해요.');
-  if (primary === 'invest') reasons.push('수익을 내세워 대화방으로 불러요. 처음 보는 방은 들어가지 않아요.');
-  if (urg) reasons.push('재촉하는 말(' + sig.urgency[0].t + ')이 들어 있어요. 서두르게 만들어 생각할 틈을 없애는 방식이에요.');
-  if (sig.cred.length) reasons.push('개인정보(' + sig.cred[0].t + ')를 물어요. 공공기관과 은행은 문자 링크로 개인정보를 받지 않아요.');
-  if (sig.remote.length) reasons.push('원격으로 폰을 다루는 앱을 말해요. 정부기관과 금융회사는 문자나 전화로 원격제어 앱 설치를 요구하지 않아요.');
-  if (sig.app.length) reasons.push('앱 설치를 시켜요. 앱은 공식 앱스토어에서만 받아요.');
-  if (sig.gift.length) reasons.push('상품권이나 핀 번호를 말해요. 상품권 번호는 한 번 알려 주면 되찾기 어려워요.');
-  if (sig.messenger.length) reasons.push('카카오톡 같은 대화방으로 옮겨 가자고 해요. 대화방에서 돈이나 정보를 요구하는 일이 많아요.');
-  if (callbackAsk) reasons.push('문자에 적힌 전화번호(' + phonesBad[0].t + ')로 연락하라고 해요. 그 번호로는 걸지 않아요.');
-  if (primary && !anyUrlBad && !strong && !urg) reasons.push('주제는 ' + CATS[primary].plain + ' 같지만 링크와 요구가 없어서 위험 신호는 약해요.');
+  if (primary === 'family') reasons.push('가족이나 지인인 척하며 돈을 부탁해요.');
+  if (primary === 'authority') reasons.push('경찰이나 검찰이라며 겁을 줘요.');
+  if (primary === 'invest') reasons.push('돈을 벌게 해 준다며 대화방으로 불러요.');
+  if (urg) reasons.push('"' + sig.urgency[0].t + '"처럼 서두르게 하는 말이 있어요.');
+  if (sig.cred.length) reasons.push('개인정보(' + sig.cred[0].t + ')를 달라고 해요.');
+  if (sig.remote.length) reasons.push('남이 폰을 조종하는 앱을 깔라고 해요.');
+  if (sig.app.length) reasons.push('문자 속 링크로 앱을 깔라고 해요.');
+  if (sig.gift.length) reasons.push('상품권 번호를 보내 달라고 해요.');
+  if (sig.messenger.length) reasons.push('카카오톡 대화방으로 옮기자고 해요.');
+  if (callbackAsk) reasons.push('문자 속 번호(' + phonesBad[0].t + ')로 전화하라고 해요.');
+  if (primary && !anyUrlBad && !strong && !urg) reasons.push(CATS[primary].plain + '처럼 보이지만 링크와 요구가 없어요.');
 
   var level = score >= 70 ? 'danger' : score >= 40 ? 'doubt' : score >= 15 ? 'care' : 'ok';
   var catName = primary ? CATS[primary] : null;
   var T = {
-    danger: { label: '위험해요', inst: '누르지 말고 지워요.' },
-    doubt: { label: '의심스러워요', inst: '누르지 말고 가족에게 먼저 보여 줘요.' },
-    care: { label: '조심하세요', inst: '링크 대신 직접 확인해요.' },
-    ok: { label: '위험 신호가 없어요', inst: '그래도 링크보다 앱이나 공식 주소로 직접 확인하면 가장 안전해요.' }
+    danger: { label: '위험해요', inst: '누르지 말고 지우세요.' },
+    doubt: { label: '의심스러워요', inst: '누르지 말고 가족에게 보여 주세요.' },
+    care: { label: '조심하세요', inst: '링크 말고 직접 확인하세요.' },
+    ok: { label: '위험 신호가 없어요', inst: '링크 대신 앱으로 직접 여세요.' }
   }[level];
   var summary;
   if (level === 'ok') summary = catName ? catName.plain + '처럼 보여요.' : '눈에 띄는 위험 신호를 찾지 못했어요.';
@@ -186,9 +188,9 @@ function analyze(raw) {
   else summary = '출처를 알 수 없는 주소가 들어 있어요.';
 
   var actions;
-  if (level === 'danger' || level === 'doubt') actions = ['링크를 누르지 않고 답장이나 전화도 하지 않아요.', '가족에게 먼저 보여 줘요.', '스팸으로 신고하고 문자를 지워요. 118에 물어볼 수도 있어요.'];
-  else if (level === 'care') actions = ['아래 확인 방법으로 직접 확인해요.', '확인이 어려우면 가족에게 보여 줘요.', '확신이 없으면 링크를 누르지 않아요.'];
-  else actions = ['링크가 있다면 누르기보다 앱이나 공식 주소로 열어요.', '모르는 요구가 나오면 그때 다시 확인해요.'];
+  if (level === 'danger' || level === 'doubt') actions = ['링크를 누르지 마세요.', '답장이나 전화를 하지 마세요.', '가족에게 보여 주세요.', '스팸 신고 후 지우세요.'];
+  else if (level === 'care') actions = ['링크를 누르지 마세요.', '기관 앱이나 대표번호로 직접 확인하세요.', '헷갈리면 가족에게 보여 주세요.'];
+  else actions = ['링크 대신 앱이나 공식 주소로 여세요.', '돈이나 개인정보를 달라고 하면 다시 확인하세요.'];
 
   return {
     score: score, level: level, label: T.label, inst: T.inst, summary: summary,

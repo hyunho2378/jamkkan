@@ -2,9 +2,9 @@
 import clsx from 'clsx'
 
 const TONE = {
-  danger: 'bg-signal text-text-pri',
+  danger: 'text-text-pri font-bold !px-0',
   primary: 'bg-primary text-text-inverse',
-  neutral: 'bg-mute text-text-pri'
+  neutral: 'text-text-pri !px-0'
 }
 
 export default function StatusChip({ tone = 'neutral', children, className }) {

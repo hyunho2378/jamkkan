@@ -14,24 +14,24 @@ const g = krds.gray
 const p = krds.primary
 const r = krds.point
 
-// 잠깐 색. 파랑, 노랑, 빨강 세 계열과 무채색만. 생 블랙과 생 화이트는 쓰지 않는다. 빨강은 위험 판정에만
-const ink = { 90: '#14161A', 70: '#3D424D', 60: '#5C6370', 50: '#6B7280', 30: '#C9CDD4', 20: '#DDE0E5', 10: '#EBEDF0', 5: '#F4F5F7', 0: '#FCFCFD' }
-const brand = { blue: '#1F4FFF', blueHover: '#1A42D9', yellow: '#FFC800', red: '#DB1A24' }
+// 잠깐 색. 파랑 하나와 무채색(토스 회색 단계). 빨강은 위험 판정 글자와 사이렌, 문자 속 주소에만. 생 블랙과 생 화이트 없음
+const ink = { 90: '#191F28', 70: '#4E5968', 60: '#6B7684', 50: '#8B95A1', 30: '#B0B8C1', 20: '#E5E8EB', 10: '#F2F4F6', 5: '#F2F4F6', 0: '#FDFDFE' }
+const brand = { blue: '#1F4FFF', blueHover: '#1A42D9', red: '#DB1A24' }
 export const colors = {
   page: ink[0],
-  canvas: ink[5],
+  canvas: ink[0],
   mute: ink[10],
-  subtle: ink[5],
-  text: { pri: ink[90], sec: ink[70], meta: ink[60], ter: ink[50], inverse: ink[0] },
+  subtle: ink[0],
+  text: { pri: ink[90], sec: ink[90], meta: ink[90], ter: ink[90], inverse: ink[0] },
   primary: { DEFAULT: brand.blue, hover: brand.blueHover, soft: ink[10], line: ink[20], text: brand.blue },
-  signal: { DEFAULT: brand.yellow },
+  signal: { DEFAULT: ink[10] },
   line: { sub: ink[10], def: ink[20], strong: ink[30] },
   danger: { DEFAULT: brand.red, strong: brand.red, soft: ink[5], text: brand.red },
-  warning: { DEFAULT: brand.yellow, soft: ink[10], text: ink[90] },
+  warning: { DEFAULT: ink[90], soft: ink[10], text: ink[90] },
   success: { DEFAULT: brand.blue, soft: ink[10], text: ink[90] },
-  level: { danger: brand.red, doubt: brand.yellow, care: brand.yellow, ok: brand.blue },
+  level: { danger: brand.red, doubt: ink[90], care: ink[90], ok: brand.blue },
   kind: { doc: brand.blue, sheet: brand.blue, form: brand.blue },
-  chart: { 1: brand.blue, 2: ink[90], 3: ink[60], 4: ink[30], heat: { 1: ink[20], 2: ink[30], 3: brand.blue, 4: brand.blue }, heatDanger: { 1: ink[20], 2: brand.yellow, 3: brand.red, 4: brand.red } }
+  chart: { 1: brand.blue, 2: ink[90], 3: ink[60], 4: ink[30], heat: { 1: ink[20], 2: ink[30], 3: brand.blue, 4: brand.blue }, heatDanger: { 1: ink[20], 2: ink[60], 3: brand.blue, 4: brand.blue } }
 }
 
 // prefers-contrast: more 에서 교체하는 값. index.css @media 에서 CSS 변수로 덮는다
