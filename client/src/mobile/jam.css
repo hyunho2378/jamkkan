@@ -165,3 +165,6 @@
 .jt-gauge .g-lab span.cur { font-weight: 800; color: var(--m-brand-ink); }
 .ev-reasons li { font-weight: 500; }
 .jt-hero .h-sum { font-weight: 500; }
+.jt-lead .l-title { font-size: 24px; line-height: 34px; }
+.jt-lead .l-title span { display: block; white-space: nowrap; }
+.jt-lead { gap: 4px; padding-right: 12px; }

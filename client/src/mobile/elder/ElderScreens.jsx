@@ -155,7 +155,7 @@ export function ElderHome() {
       </header>
       <main id="main" className="mob-content jam-big">
         <section className="jt-lead">
-          <h2 className="l-title">받은 문자를<br />여기에 붙여 넣어 주세요</h2>
+          <h2 className="l-title"><span>받은 문자를</span><span>여기에 붙여 넣어 주세요</span></h2>
           <Mascot level="danger" size={88} />
         </section>
         {notice && (
