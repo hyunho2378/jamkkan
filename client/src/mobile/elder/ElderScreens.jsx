@@ -45,26 +45,29 @@ export function MarkedText({ text, ranges = [] }) {
 
 const LEVEL_ICON = { danger: Siren, doubt: ShieldAlert, care: ShieldAlert, ok: ShieldCheck }
 
-// 판정 머리. 토스 사기 의심 사이렌 시트처럼 아이콘, 판정, 할 일, 받은 문자 순서
-export function Verdict({ result, text }) {
+// 1단: 판정과 할 일(가장 큼). 2단: 수상한 부분(받은 문자와 이유). 카카오뱅크와 토스 사기 경고 화면 순서
+export function Verdict({ result, actions }) {
   const Icon = LEVEL_ICON[result.level]
   return (
-    <>
-      <section className="jt-card jt-hero jam-verdict" aria-live="polite">
-        <div className="h-row">
-          <Icon className={clsx('h-icon', result.level)} strokeWidth={2.4} aria-hidden="true" />
-          <p className={clsx('h-label', result.level)}>{result.label}</p>
-        </div>
-        <p className="h-inst">{result.inst}</p>
-        {result.summary && <p className="h-sum">{result.summary}</p>}
-      </section>
-      {text && (
-        <section className="jt-card">
-          <h2>받은 문자</h2>
-          <MarkedText text={text} ranges={result.ranges} />
-        </section>
-      )}
-    </>
+    <section className="jt-card jt-hero jam-verdict" aria-live="polite">
+      <div className="h-row">
+        <Icon className={clsx('h-icon', result.level)} strokeWidth={2.4} aria-hidden="true" />
+        <p className={clsx('h-label', result.level)}>{result.label}</p>
+      </div>
+      <p className="h-inst">{result.inst}</p>
+      {result.summary && <p className="h-sum">{result.summary}</p>}
+      {actions?.length > 0 && <ol className="jt-steps h-steps jam-steps">{actions.map((x) => <li key={x}>{x}</li>)}</ol>}
+    </section>
+  )
+}
+
+export function Evidence({ text, result }) {
+  return (
+    <section className="jt-card jam-msg">
+      <h2>수상한 부분</h2>
+      <MarkedText text={text} ranges={result.ranges} />
+      {result.reasons.length > 0 && <ul className="jt-lines ev-reasons">{result.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
+    </section>
   )
 }
 
@@ -200,18 +203,9 @@ export function ElderResult() {
         </Button>
       } />
       <main id="main" className="mob-content no-nav jam-big">
-        <Verdict result={r} text={req.text} />
+        <Verdict result={r} actions={r.actions} />
         {familyRow}
-        {r.reasons.length > 0 && (
-          <section className="jt-card jam-msg">
-            <h2>수상한 이유</h2>
-            <ul className="jt-lines">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
-          </section>
-        )}
-        <section className="jt-card jam-steps">
-          <h2>지금 할 일</h2>
-          <ol className="jt-steps">{r.actions.map((x) => <li key={x}>{x}</li>)}</ol>
-        </section>
+        <Evidence text={req.text} result={r} />
         <List label="전화와 신고">
           {risky && <ListRow lead={<Phone size={24} />} title="118 상담 전화" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
           <ListRow lead={<ShieldAlert size={24} />} title="이미 눌렀어요" chevron onClick={() => navigate('/m/e/done')} />

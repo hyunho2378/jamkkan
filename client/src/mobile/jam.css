@@ -51,23 +51,23 @@
 
 /* 카드: 반경 16, 안쪽 20 */
 .jt-card { background: var(--m-page); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.jt-card > h2, .jt-card-title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
+.jt-card > h2, .jt-card-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
 .jt-card.list { padding: 20px 0 8px; gap: 0; }
 .jt-card.list > h2 { padding: 0 20px 8px; }
 .jt-card.list .mob-list { padding: 0; border-radius: 0; }
 .jt-meta { margin: 0 20px; font-size: 16px; line-height: 24px; color: var(--m-ink); }
 
 /* 판정 카드: 아이콘과 판정 한 줄 */
-.jt-hero { gap: 4px; padding: 24px 20px; }
+.jt-hero { gap: 4px; padding: 28px 20px 24px; }
 .jt-hero .h-row { display: flex; align-items: center; gap: 8px; }
-.jt-hero .h-icon { width: 32px; height: 32px; flex: none; }
+.jt-hero .h-icon { width: 36px; height: 36px; flex: none; }
 .jt-hero .h-icon.danger { color: var(--m-red); }
 .jt-hero .h-icon.ok { color: var(--m-blue); }
 .jt-hero .h-icon.doubt, .jt-hero .h-icon.care { color: var(--m-ink); }
-.jt-hero .h-label { margin: 0; font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -0.03em; color: var(--m-ink); }
+.jt-hero .h-label { margin: 0; font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--m-ink); }
 .jt-hero .h-label.danger { color: var(--m-red); }
 .jt-hero .h-label.ok { color: var(--m-blue); }
-.jt-hero .h-inst { margin: 8px 0 0; font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
+.jt-hero .h-inst { margin: 8px 0 0; font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
 .jt-hero .h-sum { margin: 0; font-size: 18px; line-height: 28px; color: var(--m-ink); }
 
 .jt-msg { margin: 0; font-size: 18px; line-height: 28px; color: var(--m-ink); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
@@ -96,3 +96,8 @@
 .jt-replies .mob-btn { justify-content: flex-start; padding: 0 20px; gap: 12px; background: var(--m-page); color: var(--m-ink); }
 .jt-replies .mob-btn[aria-pressed="true"] { background: var(--m-blue); color: var(--m-on-primary); }
 .jam-sec { margin: 8px 20px 0; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
+
+.jt-hero .h-steps { margin-top: 20px; gap: 12px; }
+.jt-hero .h-steps li { font-size: 20px; line-height: 28px; font-weight: 700; }
+.jt-hero .h-steps li::before { width: 20px; }
+.ev-reasons { margin-top: 8px; }
