@@ -5,7 +5,7 @@
    카드 안 왼쪽 여백 20pt, 목록 행 간격 58pt, 상세 화면 앱 바는 뒤로 단추만(가운데 제목 없음).
    우리 값: 바탕과 카드 색은 실측 그대로, 간격은 4의 배수로 올림(12, 12, 20), 행 높이 64(어르신 글자 18) */
 .mob-root.mob-root.mob-root.mob-root {
-  --m-blue: #191F28; --m-blue-strong: #191F28; --m-blue-ink: #191F28; --m-blue-soft: #F2F4F6; --m-brand: #FF6A13; --m-brand-ink: #E5560A; --m-meta: #6B7684; --m-ink-sub: #4E5968; --m-fill-2: #F2F4F6;
+  --m-blue: #191F28; --m-blue-strong: #191F28; --m-blue-ink: #191F28; --m-blue-soft: #F2F4F6; --m-brand: #FF6A13; --m-brand-ink: #E5560A; --m-brand-btn: #F0600E; --m-meta: #6B7684; --m-ink-sub: #4E5968; --m-fill-2: #F2F4F6;
   --m-red: #E5560A; --m-red-strong: #E5560A; --m-red-soft: #FFF1E8;
   --m-ink: #191F28; --m-ink-2: #191F28; --m-ink-3: #191F28; --m-ink-disabled: #B0B8C1;
   --m-page: #FCFDFD; --m-canvas: #F2F4F6; --m-fill: #FCFDFD; --m-sep: transparent;
@@ -37,7 +37,8 @@
 .mob-root .mob-bar-large .mob-t-display { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.03em; }
 
 .mob-root .mob-btn { min-height: 56px; border-radius: 16px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; box-shadow: none; }
-.mob-root .mob-btn.v-filled, .mob-root .mob-btn.v-danger { background: var(--m-blue); color: var(--m-on-primary); }
+.mob-root .mob-btn.v-filled, .mob-root .mob-btn.v-danger { background: var(--m-brand-btn); color: var(--m-on-primary); }
+.mob-root .mob-btn.v-filled:disabled { background: #FFD3B8; color: #FCFDFD; }
 .mob-root .mob-btn.v-tonal, .mob-root .mob-btn.v-gray, .mob-root .mob-btn.v-danger-tonal { background: var(--m-page); color: var(--m-ink); }
 .mob-root .mob-btn.v-plain { background: transparent; color: var(--m-blue); }
 .mob-root .mob-btn.size-sm { min-height: 44px; font-size: 18px; line-height: 24px; border-radius: 12px; padding: 0 8px; }
@@ -60,7 +61,7 @@
 
 .jt-msg { margin: 0; font-size: 18px; line-height: 28px; color: var(--m-ink); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
 .jt-msg mark { background: none; color: var(--m-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.jt-msg mark.url { color: var(--m-brand-ink); text-decoration: none; }
+.jt-msg mark.url { color: var(--m-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .jt-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .jt-lines li { font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
@@ -72,7 +73,7 @@
 /* 입력 카드: 카드 자체가 입력 칸 */
 .jt-field-label { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--m-ink); }
 .jt-input { width: 100%; min-height: 140px; resize: none; border: 0; outline: none; background: transparent; padding: 0; font: inherit; font-size: 18px; line-height: 28px; color: var(--m-ink); }
-.jt-card:focus-within { box-shadow: 0 0 0 2px var(--m-ink); }
+.jt-card:has(textarea:focus) { box-shadow: 0 0 0 2px var(--m-brand-btn); }
 .jt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .jt-progress { margin: 0; font-size: 16px; line-height: 24px; color: var(--m-ink); }
 
@@ -81,7 +82,7 @@
 
 .jt-replies { display: flex; flex-direction: column; gap: 8px; }
 .jt-replies .mob-btn { justify-content: flex-start; padding: 0 20px; gap: 12px; background: var(--m-page); color: var(--m-ink); }
-.jt-replies .mob-btn[aria-pressed="true"] { background: var(--m-ink); color: var(--m-on-primary); }
+.jt-replies .mob-btn[aria-pressed="true"] { background: var(--m-brand-btn); color: var(--m-on-primary); }
 .jam-sec { margin: 8px 20px 0; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--m-ink); }
 
 .ev-reasons { margin-top: 8px; }
@@ -91,12 +92,13 @@
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-inner { height: 64px; margin: 0; padding: 0 12px; background: transparent; border-radius: 0; box-shadow: none; justify-content: space-around; align-items: center; }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item { flex: 1 1 0; height: 56px; padding: 0; gap: 4px; border-radius: 0; background: transparent; color: #B0B8C1; }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item + .mob-nav-item { margin-left: 0; }
-.mob-root.mob-root.platform-ios .mob-nav.nav-bottom [aria-current='page'] { background: transparent; color: var(--m-ink); }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom [aria-current='page'] { background: transparent; color: var(--m-brand-ink); }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0; }
 .mob-root.mob-root.platform-ios .mob-nav-pill svg { width: 24px; height: 24px; }
 .mob-root.mob-root.platform-ios { --m-nav-h: 72px; }
 
-/* 2025 대한민국디자인전람회 앱 수상작(솔티즈, 스내피, 플러그) 대조: 자기 로고, 브랜드 색 하나, 상태별 캐릭터, 숫자 묶음.
+/* 주황 쓰는 곳은 넷뿐: 주 버튼, 선택한 탭, 위험 판정 글자와 눈금, 알림 숫자. 나머지는 먹색과 회색
+   2025 대한민국디자인전람회 앱 수상작(솔티즈, 스내피, 플러그) 대조: 자기 로고, 브랜드 색 하나, 상태별 캐릭터, 숫자 묶음.
    색: 먹색 #191F28(글자와 주 버튼), 주황 #FF6A13(퍼즈 캐릭터와 위험 판정), 보조 글자 #6B7684(시각과 출처 같은 작은 정보만) */
 .jt-brand { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 4px 24px; background: var(--m-canvas); }
 .jt-logo { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.04em; color: var(--m-ink); }
