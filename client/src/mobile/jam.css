@@ -1,17 +1,17 @@
 /* 잠깐 휴대폰 화면. 레퍼런스: 토스 사기 의심 사이렌 시트와 토스 앱(2026. 12. 4. 앱스토어 화면), 카카오뱅크 사기 신고 계좌 시트(2026. 12. 2. 앱스토어 화면).
    색은 파랑 하나와 무채색. 빨강은 위험 판정의 사이렌 아이콘과 판정 글자, 문자 속 인터넷 주소에만 쓴다.
    크기와 간격은 짝수(4의 배수 우선), 굵기 400과 700(큰 판정 글자만 800), 생 블랙과 생 화이트 없음 */
-/* 실측값(토스 앱스토어 화면 2026. 12. 4., 1062px 화면 폭 = 375pt): 바탕 #EEF0F2, 카드 #FCFDFD, 카드 반경 16pt, 화면 끝과 카드 사이 9pt, 카드 사이 10pt,
+/* 실측값(토스 앱스토어 화면 2026. 12. 4., 1062px 화면 폭 = 375pt): 바탕 #EEF0F2, 카드 #FFFEFC, 카드 반경 16pt, 화면 끝과 카드 사이 9pt, 카드 사이 10pt,
    카드 안 왼쪽 여백 20pt, 목록 행 간격 58pt, 상세 화면 앱 바는 뒤로 단추만(가운데 제목 없음).
    우리 값: 바탕과 카드 색은 실측 그대로, 간격은 4의 배수로 올림(12, 12, 20), 행 높이 64(어르신 글자 18) */
 .mob-root.mob-root.mob-root.mob-root {
-  --m-blue: #191F28; --m-blue-strong: #191F28; --m-blue-ink: #191F28; --m-blue-soft: #F2F4F6; --m-brand: #FF6A13; --m-brand-ink: #E5560A; --m-brand-btn: #F0600E; --m-meta: #191F28; --m-ink-sub: #191F28; --m-fill-2: #FCFDFD;
+  --m-blue: #3B2A20; --m-blue-strong: #3B2A20; --m-blue-ink: #3B2A20; --m-blue-soft: #FFF1E8; --m-brand: #FF6A13; --m-brand-ink: #E5560A; --m-brand-btn: #F0600E; --m-meta: #3B2A20; --m-ink-sub: #3B2A20; --m-fill-2: #FFF1E8;
   --m-red: #E5560A; --m-red-strong: #E5560A; --m-red-soft: #FFF1E8;
-  --m-ink: #191F28; --m-ink-2: #191F28; --m-ink-3: #191F28; --m-ink-disabled: #B0B8C1;
-  --m-page: #FCFDFD; --m-canvas: #F2F4F6; --m-fill: #FCFDFD; --m-sep: transparent;
-  --m-on-primary: #FCFDFD; --m-on-danger: #FCFDFD; --m-inverse: #FCFDFD;
+  --m-ink: #3B2A20; --m-ink-2: #3B2A20; --m-ink-3: #3B2A20; --m-ink-disabled: #D9C2B0;
+  --m-page: #FFFEFC; --m-canvas: #FFF8F2; --m-fill: #FFFEFC; --m-sep: transparent;
+  --m-on-primary: #FFFEFC; --m-on-danger: #FFFEFC; --m-inverse: #FFFEFC;
   --m-shadow-1: none;
-  --m-shadow-2: 0 2px 4px rgba(25,31,40,0.06), 0 16px 40px rgba(25,31,40,0.12);
+  --m-shadow-2: 0 2px 4px rgba(59,42,32,0.06), 0 16px 40px rgba(59,42,32,0.12);
   --t-display: 28px; --l-display: 36px; --w-display: 700;
   --t-title: 24px; --l-title: 32px; --w-title: 700;
   --t-headline: 20px; --l-headline: 28px; --w-headline: 700;
@@ -38,7 +38,7 @@
 
 .mob-root .mob-btn { min-height: 56px; border-radius: 16px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; box-shadow: none; }
 .mob-root .mob-btn.v-filled, .mob-root .mob-btn.v-danger { background: var(--m-brand-btn); color: var(--m-on-primary); }
-.mob-root .mob-btn.v-filled:disabled { background: #FFD3B8; color: #FCFDFD; }
+.mob-root .mob-btn.v-filled:disabled { background: #FFD3B8; color: #FFFEFC; }
 .mob-root .mob-btn.v-tonal, .mob-root .mob-btn.v-gray, .mob-root .mob-btn.v-danger-tonal { background: var(--m-page); color: var(--m-ink); }
 .mob-root .mob-btn.v-plain { background: transparent; color: var(--m-blue); }
 .mob-root .mob-btn.size-sm { min-height: 44px; font-size: 18px; line-height: 24px; border-radius: 12px; padding: 0 8px; }
@@ -67,7 +67,7 @@
 .jt-lines li { font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
 .jt-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 16px; }
 .jt-steps li { counter-increment: s; display: flex; align-items: flex-start; gap: 12px; font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
-.jt-steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; margin-top: 0; border-radius: 14px; background: var(--m-ink); color: #FCFDFD !important; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--m-ink); font-variant-numeric: tabular-nums; }
+.jt-steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; margin-top: 0; border-radius: 14px; background: #FFE7D6; color: var(--m-brand-ink) !important; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--m-ink); font-variant-numeric: tabular-nums; }
 .jt-text { margin: 0; font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
 
 /* 입력 카드: 카드 자체가 입력 칸 */
@@ -88,7 +88,7 @@
 .ev-reasons { margin-top: 8px; }
 
 /* 아래 탭 바: 토스와 카카오뱅크처럼 화면 폭 전체, 위쪽 모서리만 둥글게, 알약 없음. 선택 탭은 파랑, 나머지는 먹색 */
-.mob-root.mob-root.platform-ios .mob-nav.nav-bottom { left: 0; right: 0; padding: 0 0 max(8px, var(--m-safe-bottom)); background: var(--m-page); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(25,31,40,0.06); pointer-events: auto; }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom { left: 0; right: 0; padding: 0 0 max(8px, var(--m-safe-bottom)); background: var(--m-page); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(59,42,32,0.06); pointer-events: auto; }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-inner { height: 64px; margin: 0; padding: 0 12px; background: transparent; border-radius: 0; box-shadow: none; justify-content: space-around; align-items: center; }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item { flex: 1 1 0; height: 56px; padding: 0; gap: 4px; border-radius: 0; background: transparent; color: var(--m-ink); }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item + .mob-nav-item { margin-left: 0; }
@@ -99,12 +99,12 @@
 
 /* 주황 쓰는 곳은 넷뿐: 주 버튼, 선택한 탭, 위험 판정 글자와 눈금, 알림 숫자. 나머지는 먹색과 회색
    2025 대한민국디자인전람회 앱 수상작(솔티즈, 스내피, 플러그) 대조: 자기 로고, 브랜드 색 하나, 상태별 캐릭터, 숫자 묶음.
-   색: 먹색 #191F28(글자와 주 버튼), 주황 #FF6A13(퍼즈 캐릭터와 위험 판정), 보조 글자 #6B7684(시각과 출처 같은 작은 정보만) */
+   색: 먹색 #3B2A20(글자와 주 버튼), 주황 #FF6A13(퍼즈 캐릭터와 위험 판정), 보조 글자 #3B2A20(시각과 출처 같은 작은 정보만) */
 .jt-brand { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 4px 24px; background: var(--m-canvas); }
 .jt-logo { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.04em; color: var(--m-ink); }
 .jt-logo-m { width: 32px; height: 32px; }
 .jt-bell { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--m-ink); cursor: pointer; }
-.jt-bell-n { position: absolute; top: 6px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--m-brand); color: #FCFDFD; font-size: 12px; line-height: 18px; font-weight: 700; }
+.jt-bell-n { position: absolute; top: 6px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--m-brand); color: #FFFEFC; font-size: 12px; line-height: 18px; font-weight: 700; }
 
 .jt-greet { padding: 24px 20px 20px; gap: 20px; }
 .jt-greet .g-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }

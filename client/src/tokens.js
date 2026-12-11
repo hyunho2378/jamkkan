@@ -15,7 +15,7 @@ const p = krds.primary
 const r = krds.point
 
 // 잠깐 색. 파랑 하나와 무채색(토스 회색 단계). 빨강은 위험 판정 글자와 사이렌, 문자 속 주소에만. 생 블랙과 생 화이트 없음
-const ink = { 90: '#191F28', 70: '#4E5968', 60: '#6B7684', 50: '#8B95A1', 30: '#B0B8C1', 20: '#E5E8EB', 10: '#F2F4F6', 5: '#F2F4F6', 0: '#FDFDFE' }
+const ink = { 90: '#3B2A20', 70: '#3B2A20', 60: '#3B2A20', 50: '#3B2A20', 30: '#D9C2B0', 20: '#FFE3D1', 10: '#FFF1E8', 5: '#FFF8F2', 0: '#FFFEFC' }
 // 2025 대한민국디자인전람회 앱 수상작 대조 뒤: 주 색은 먹색, 브랜드와 위험은 주황 하나(잠깐이 색)
 const brand = { blue: '#F0600E', blueHover: '#D9540A', red: '#E5560A' }
 export const colors = {
@@ -32,7 +32,7 @@ export const colors = {
   success: { DEFAULT: ink[90], soft: ink[10], text: ink[90] },
   level: { danger: brand.red, doubt: ink[90], care: ink[60], ok: ink[30] },
   kind: { doc: ink[90], sheet: ink[90], form: ink[90] },
-  chart: { 1: ink[90], 2: ink[60], 3: ink[60], 4: ink[30], heat: { 1: ink[20], 2: ink[30], 3: ink[60], 4: ink[90] }, heatDanger: { 1: '#FFE3D1', 2: '#FFB98F', 3: '#FF6A13', 4: brand.red } }
+  chart: { 1: '#FFC9A6', 2: '#FFB98F', 3: '#FFB98F', 4: ink[30], heat: { 1: '#FFF1E8', 2: '#FFE3D1', 3: '#FFB98F', 4: '#FF6A13' }, heatDanger: { 1: '#FFE3D1', 2: '#FFB98F', 3: '#FF6A13', 4: brand.red } }
 }
 
 // prefers-contrast: more 에서 교체하는 값. index.css @media 에서 CSS 변수로 덮는다

@@ -30,7 +30,7 @@ export function SideNav({ collapsed = false, onNavigate, showHeader = true }) {
         {m.queue && pending > 0 && (
           <span
             title={badgeLabel} aria-label={badgeLabel}
-            className={clsx('inline-flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-text-pri px-1.5 type-count text-text-inverse', collapsed && 'absolute right-2 top-1.5')}
+            className={clsx('inline-flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-primary px-1.5 type-count text-text-inverse', collapsed && 'absolute right-2 top-1.5')}
           >{pending}</span>
         )}
       </>
