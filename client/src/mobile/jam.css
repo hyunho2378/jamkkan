@@ -1,0 +1,25 @@
+/* 잠깐 휴대폰 화면 추가 규칙. 값은 미리 모바일 토큰(tokens.css)과 같은 변수를 쓴다 */
+.jam-verdict { border-radius: var(--m-r-lg, 16px); padding: 20px; color: #fff; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--m-shadow-1); }
+.jam-verdict .v-label { font-size: 34px; line-height: 41px; font-weight: 800; }
+.jam-verdict .v-inst { font-size: 20px; line-height: 28px; font-weight: 700; }
+.jam-verdict .v-sum { font-size: 17px; line-height: 24px; opacity: .92; }
+.jam-msg { background: var(--m-page); border-radius: var(--m-r-md, 12px); padding: 16px; font-size: 19px; line-height: 30px; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.jam-msg mark { background: transparent; color: var(--m-red-strong); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.jam-msg mark.w { color: #C93400; }
+.jam-input { width: 100%; min-height: 180px; resize: vertical; border: 0; outline: none; background: var(--m-page); border-radius: var(--m-r-md, 12px); padding: 16px; font: inherit; font-size: 19px; line-height: 30px; color: var(--m-ink); box-shadow: var(--m-shadow-1); }
+.jam-input:focus-visible { box-shadow: 0 0 0 3px var(--m-blue); }
+.jam-input::placeholder { color: var(--m-ink-3); }
+.jam-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jam-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.jam-steps { counter-reset: s; display: flex; flex-direction: column; gap: 0; }
+.jam-steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 8px; padding: 12px 16px; background: var(--m-page); font-size: 19px; line-height: 28px; word-break: keep-all; }
+.jam-steps li:first-child { border-radius: var(--m-r-md, 12px) var(--m-r-md, 12px) 0 0; }
+.jam-steps li:last-child { border-radius: 0 0 var(--m-r-md, 12px) var(--m-r-md, 12px); }
+.jam-steps li:only-child { border-radius: var(--m-r-md, 12px); }
+.jam-steps li + li { box-shadow: inset 0 1px 0 var(--m-sep); }
+.jam-steps li::before { content: counter(s); display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 8px; background: var(--m-fill); font-size: 15px; font-weight: 800; margin-top: 0; }
+.jam-big .mob-t-body { font-size: 19px; line-height: 26px; }
+.jam-big .mob-t-callout { font-size: 16px; line-height: 22px; }
+.jam-reply { min-height: 56px; font-size: 19px; }
+.jam-progress { font-size: 15px; color: var(--m-ink-2); }
+@media (prefers-reduced-motion: reduce) { .jam-verdict { transition: none; } }

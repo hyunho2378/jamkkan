@@ -1,0 +1,259 @@
+// 어르신 휴대폰 화면 4개: 확인(붙여넣기, 화면 사진), 결과, 지난 확인, 이미 눌렀어요.
+// 글자는 큰 글자 단계(셸에서 text-large 고정). 한 화면에 주 버튼 하나.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import clsx from 'clsx'
+import { Camera, ClipboardPaste, Megaphone, MessageCircleReply, Phone, Send, Volume2, Square, ShieldAlert } from 'lucide-react'
+import { AppBar, Button, List, ListRow, Sheet, BottomAction, EmptyState, useMobileToast, Progress } from '../ui.jsx'
+import useJamStore, { personOf } from '../../store/useJamStore.js'
+import { SAMPLES, DONE, defang } from '../../lib/jam/engine.js'
+import { readImage } from '../../lib/jam/ocr.js'
+import { STAFF } from '../../lib/jam/seed.js'
+
+export const LEVEL_BG = { danger: 'bg-level-danger', doubt: 'bg-level-doubt', care: 'bg-level-care', ok: 'bg-level-ok' }
+export const LEVEL_SHORT = { danger: '위험', doubt: '의심', care: '조심', ok: '안전' }
+
+export function LevelTag({ level }) {
+  return <span className={clsx('jam-tag', LEVEL_BG[level])}>{LEVEL_SHORT[level]}</span>
+}
+
+export function ago(at, now = Date.now()) {
+  const m = Math.max(0, Math.round((now - at) / 60000))
+  if (m < 1) return '방금'
+  if (m < 60) return `${m}분 전`
+  const h = Math.round(m / 60)
+  if (h < 24) return `${h}시간 전`
+  return `${Math.round(h / 24)}일 전`
+}
+
+// 원문에 위험 부분 표시
+export function MarkedText({ text, ranges = [] }) {
+  const parts = useMemo(() => {
+    const rs = [...ranges].sort((a, b) => a.s - b.s).filter((r, i, arr) => i === 0 || r.s >= arr[i - 1].e)
+    const out = []
+    let k = 0
+    rs.forEach((r, i) => {
+      if (r.s > k) out.push(<span key={`t${i}`}>{text.slice(k, r.s)}</span>)
+      out.push(<mark key={`m${i}`} className={r.type === 'url' ? '' : 'w'}>{r.type === 'url' ? defang(text.slice(r.s, r.e)) : text.slice(r.s, r.e)}</mark>)
+      k = r.e
+    })
+    if (k < text.length) out.push(<span key="end">{text.slice(k)}</span>)
+    return out
+  }, [text, ranges])
+  return <p className="jam-msg">{parts}</p>
+}
+
+export function Verdict({ result }) {
+  return (
+    <section className={clsx('jam-verdict', LEVEL_BG[result.level])} aria-live="polite">
+      <p className="v-label">{result.label}</p>
+      <p className="v-inst">{result.inst}</p>
+      {result.summary && <p className="v-sum">{result.summary}</p>}
+    </section>
+  )
+}
+
+// 확인 화면(홈)
+export function ElderHome() {
+  const navigate = useNavigate()
+  const toast = useMobileToast()
+  const addRequest = useJamStore((s) => s.addRequest)
+  const notice = useJamStore((s) => s.unreadNotice)
+  const readNotice = useJamStore((s) => s.readNotice)
+  const [text, setText] = useState('')
+  const [source, setSource] = useState('붙여넣기')
+  const [ocr, setOcr] = useState(null) // null | 진행률(0~1)
+  const [noticeOpen, setNoticeOpen] = useState(false)
+  const fileRef = useRef(null)
+
+  const paste = async () => {
+    try {
+      const t = await navigator.clipboard.readText()
+      if (t) { setText(t); setSource('붙여넣기') } else toast('복사한 글자가 없어요')
+    } catch { toast('입력 칸을 길게 눌러 붙여 넣어 주세요') }
+  }
+  const onFile = async (e) => {
+    const f = e.target.files?.[0]
+    e.target.value = ''
+    if (!f) return
+    setOcr(0)
+    try {
+      const t = await readImage(f, (p) => setOcr(p))
+      if (t.trim()) { setText(t); setSource('화면 사진') } else toast('글자를 찾지 못했어요. 문자 부분만 크게 찍어 주세요')
+    } catch { toast('사진을 읽지 못했어요') }
+    setOcr(null)
+  }
+  const check = () => {
+    const req = addRequest({ text, source })
+    if (req) navigate(`/m/e/check/${req.id}`)
+  }
+  const pick = (s) => { setText(s.text); setSource('붙여넣기') }
+
+  return (
+    <>
+      <AppBar title="문자 확인" large />
+      <main id="main" className="mob-content jam-big">
+        {notice && (
+          <List label="새 안내">
+            <ListRow lead={<Megaphone size={24} className="text-level-danger" />} title={notice.title} subtitle={`${STAFF.role} ${STAFF.name}`} chevron onClick={() => setNoticeOpen(true)} />
+          </List>
+        )}
+        <label htmlFor="msg" className="mob-sr-only">받은 문자</label>
+        <textarea id="msg" className="jam-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} placeholder="받은 문자를 여기에 붙여 넣어요" rows={6} />
+        <div className="jam-two">
+          <Button variant="tonal" onClick={paste}><ClipboardPaste size={22} aria-hidden="true" /> 붙여넣기</Button>
+          <Button variant="tonal" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={22} aria-hidden="true" /> 사진으로</Button>
+          <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
+        </div>
+        {ocr !== null && (
+          <div className="mob-stack" role="status">
+            <Progress value={Math.round(ocr * 100)} label="사진 속 글자 읽는 중" />
+            <p className="jam-progress">AI가 사진 속 글자를 읽는 중이에요</p>
+          </div>
+        )}
+        <Button block onClick={check} disabled={!text.trim() || ocr !== null}>확인하기</Button>
+        <h2 className="mob-section-title mob-t-title">예시 문자</h2>
+        <List label="예시 문자">
+          {SAMPLES.slice(0, 6).concat(SAMPLES.slice(10)).map((s) => (
+            <ListRow key={s.id} title={s.title} chevron onClick={() => pick(s)} />
+          ))}
+        </List>
+      </main>
+      <Sheet open={noticeOpen} onClose={() => setNoticeOpen(false)} title={notice?.title || '안내'}>
+        <p className="jam-msg">{notice?.body}</p>
+        <Button block onClick={() => { readNotice(); setNoticeOpen(false) }}>알겠어요</Button>
+      </Sheet>
+    </>
+  )
+}
+
+function useSpeech() {
+  const [on, setOn] = useState(false)
+  useEffect(() => () => { try { window.speechSynthesis?.cancel() } catch { /* 없음 */ } }, [])
+  const speak = (text) => {
+    const ss = window.speechSynthesis
+    if (!ss) return false
+    if (on) { ss.cancel(); setOn(false); return true }
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = 'ko-KR'; u.rate = 0.9
+    u.onend = () => setOn(false)
+    ss.cancel(); ss.speak(u); setOn(true)
+    return true
+  }
+  return { on, speak }
+}
+
+// 결과 화면
+export function ElderResult() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const toast = useMobileToast()
+  const req = useJamStore((s) => s.requests.find((r) => r.id === id))
+  const sendToFamily = useJamStore((s) => s.sendToFamily)
+  const markSeen = useJamStore((s) => s.markReplySeen)
+  const me = personOf(req?.personId || 'p01')
+  const { on, speak } = useSpeech()
+  useEffect(() => { if (req?.family.status === 'replied' && !req.seenReply) markSeen(req.id) }, [req, markSeen])
+  if (!req) {
+    return (
+      <>
+        <AppBar title="확인 결과" onBack={() => navigate('/m/e')} />
+        <main id="main" className="mob-content"><EmptyState title="확인 기록이 없어요" action={<Button onClick={() => navigate('/m/e')}>문자 확인으로</Button>} /></main>
+      </>
+    )
+  }
+  const r = req.result
+  const risky = r.level === 'danger' || r.level === 'doubt'
+  const speech = `${r.label}. ${r.inst} ${r.summary || ''} ${r.reasons.join(' ')}`
+  const fam = me?.family
+  const familyRow = fam && req.family.status !== 'none' && (
+    <List label="가족 답장">
+      <ListRow lead={<MessageCircleReply size={24} />}
+        title={req.family.status === 'replied' ? `${fam.rel}: ${req.family.reply}` : `${fam.rel}에게 보냈어요`}
+        subtitle={req.family.status === 'replied' ? `${fam.name}님, ${ago(req.family.at)}` : '답장을 기다리는 중'} />
+    </List>
+  )
+  return (
+    <>
+      <AppBar title="확인 결과" onBack={() => navigate('/m/e')} trailing={
+        <Button variant="plain" size="sm" onClick={() => { if (!speak(speech)) toast('이 휴대폰은 소리로 읽기를 지원하지 않아요') }} aria-pressed={on}>
+          {on ? <Square size={20} aria-hidden="true" /> : <Volume2 size={22} aria-hidden="true" />} {on ? '멈춤' : '듣기'}
+        </Button>
+      } />
+      <main id="main" className="mob-content no-nav jam-big">
+        <Verdict result={r} />
+        {familyRow}
+        <h2 className="mob-section-title mob-t-title">받은 문자</h2>
+        <MarkedText text={req.text} ranges={r.ranges} />
+        {r.reasons.length > 0 && (<>
+          <h2 className="mob-section-title mob-t-title">이렇게 보여요</h2>
+          <ol className="jam-steps">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ol>
+        </>)}
+        {r.verify && (<>
+          <h2 className="mob-section-title mob-t-title">진짜인지 확인하는 방법</h2>
+          <p className="jam-msg">{r.verify}</p>
+        </>)}
+        <h2 className="mob-section-title mob-t-title">지금 할 일</h2>
+        <ol className="jam-steps">{r.actions.map((x) => <li key={x}>{x}</li>)}</ol>
+        <List label="더 하기">
+          {risky && <ListRow lead={<Phone size={24} />} title="118에 물어보기" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
+          <ListRow lead={<ShieldAlert size={24} />} title="이미 눌렀어요" chevron onClick={() => navigate('/m/e/done')} />
+        </List>
+      </main>
+      {fam && req.family.status === 'none' && (
+        <BottomAction primary={{ label: `${fam.rel}에게 보내기`, onClick: () => { sendToFamily(req.id); toast(`${fam.rel} ${fam.name}님에게 보냈어요`) } }} />
+      )}
+    </>
+  )
+}
+
+// 지난 확인
+export function ElderHistory() {
+  const navigate = useNavigate()
+  const me = useJamStore((s) => s.me)
+  const all = useJamStore((s) => s.requests)
+  const list = useMemo(() => all.filter((r) => r.personId === me), [all, me])
+  const fam = personOf(me)?.family
+  return (
+    <>
+      <AppBar title="지난 확인" large />
+      <main id="main" className="mob-content jam-big">
+        {list.length === 0 ? <EmptyState title="확인한 문자가 없어요" /> : (
+          <List label="지난 확인">
+            {list.map((r) => (
+              <ListRow key={r.id} title={r.result.summary || r.result.label} subtitle={r.family.status === 'replied' ? `${fam?.rel}: ${r.family.reply}` : ago(r.at)}
+                trailing={<LevelTag level={r.result.level} />} chevron onClick={() => navigate(`/m/e/check/${r.id}`)} />
+            ))}
+          </List>
+        )}
+      </main>
+    </>
+  )
+}
+
+// 이미 눌렀어요
+export function ElderDone() {
+  const [sel, setSel] = useState(null)
+  const d = DONE.find((x) => x.id === sel)
+  return (
+    <>
+      <AppBar title="이미 눌렀어요" large />
+      <main id="main" className="mob-content jam-big">
+        <List label="어디까지 했나요">
+          {DONE.map((x) => (
+            <ListRow key={x.id} lead={x.tel === '112' ? <Phone size={24} className="text-level-danger" /> : <Send size={24} />} title={x.title} chevron onClick={() => setSel(x.id)} />
+          ))}
+        </List>
+        <List label="바로 전화">
+          <ListRow lead={<Phone size={24} />} title="112 경찰" subtitle="돈을 보냈을 때" href="tel:112" />
+          <ListRow lead={<Phone size={24} />} title="118 한국인터넷진흥원" subtitle="링크를 눌렀거나 앱을 깔았을 때" href="tel:118" />
+        </List>
+      </main>
+      <Sheet open={!!d} onClose={() => setSel(null)} title={d?.title || ''}>
+        {d && <ol className="jam-steps">{d.steps.map((x) => <li key={x}>{x}</li>)}</ol>}
+        {d && <a className={clsx('mob-btn v-filled size-md block', d.tel === '112' && 'v-danger')} href={`tel:${d.tel}`}>{d.telLabel}</a>}
+        <Button block variant="plain" onClick={() => setSel(null)}>닫기</Button>
+      </Sheet>
+    </>
+  )
+}
