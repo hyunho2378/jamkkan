@@ -95,7 +95,7 @@ export function Steps({ actions }) {
 export function Evidence({ text, result, at, source }) {
   return (
     <section className="jt-card jam-msg">
-      <div className="jt-head"><h2>받은 문자</h2>{at && <span className="jt-meta-r">{clock(at)}{source ? `, ${source}` : ''}</span>}</div>
+      <h2>받은 문자</h2>
       <MarkedText text={text} ranges={result.ranges} />
       {result.reasons.length > 0 && (<>
         <h3 className="jt-sub">수상한 점 {result.reasons.length}가지</h3>
@@ -116,13 +116,6 @@ export function ElderHome() {
   const allReq = useJamStore((s) => s.requests)
   const mine = useMemo(() => allReq.filter((r) => r.personId === meId), [allReq, meId])
   const meP = personOf(meId)
-  const weekAgo = Date.now() - 7 * 864e5
-  const week = mine.filter((r) => r.at >= weekAgo)
-  const stats = [
-    { k: '이번 주 확인', v: week.length },
-    { k: '위험 문자', v: week.filter((r) => r.result.level === 'danger').length },
-    { k: '가족 답장', v: week.filter((r) => r.family.status === 'replied').length }
-  ]
   const [text, setText] = useState('')
   const [source, setSource] = useState('붙여넣기')
   const [ocr, setOcr] = useState(null) // null | 진행률(0~1)
@@ -161,12 +154,9 @@ export function ElderHome() {
         </button>
       </header>
       <main id="main" className="mob-content jam-big">
-        <section className="jt-card jt-greet">
-          <div className="g-top">
-            <p className="g-hi">{meP?.name ? `${meP.name}님,` : ''}<br />누르기 전에<br />먼저 보여 주세요</p>
-            <Mascot level="danger" size={104} />
-          </div>
-          {week.length > 0 && <p className="g-sum">이번 주에 문자 {stats[0].v}개를 확인했고, 그중 위험 문자는 {stats[1].v}개였어요.</p>}
+        <section className="jt-lead">
+          <h2 className="l-title">받은 문자를<br />여기에 붙여 넣어 주세요</h2>
+          <Mascot level="danger" size={88} />
         </section>
         {notice && (
           <List label="새 주의 문자">
@@ -174,14 +164,14 @@ export function ElderHome() {
           </List>
         )}
         <section className="jt-card">
-          <label htmlFor="msg" className="jt-field-label">받은 문자</label>
+          <label htmlFor="msg" className="mob-sr-only">받은 문자</label>
           <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={4} />
-          <div className="jt-two">
-            <button type="button" className="jt-chipbtn" onClick={paste}><ClipboardPaste size={20} aria-hidden="true" />붙여넣기</button>
-            <button type="button" className="jt-chipbtn" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={20} aria-hidden="true" />사진으로</button>
-            <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
-          </div>
         </section>
+        <div className="jt-two">
+          <button type="button" className="jt-chipbtn" onClick={paste}><ClipboardPaste size={22} aria-hidden="true" />문자 붙여넣기</button>
+          <button type="button" className="jt-chipbtn" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={22} aria-hidden="true" />캡처 사진 고르기</button>
+          <input ref={fileRef} type="file" accept="image/*" className="mob-sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
+        </div>
         {ocr !== null && (
           <div className="mob-stack" role="status">
             <Progress value={Math.round(ocr * 100)} label="사진 속 글자 읽는 중" />
@@ -265,7 +255,7 @@ export function ElderResult() {
         <Steps actions={r.actions} />
         <Evidence text={req.text} result={r} at={req.at} source={req.source} />
         <List label="전화와 신고">
-          {risky && <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="118 상담 전화" subtitle="한국인터넷진흥원, 무료" href="tel:118" />}
+          {risky && <ListRow lead={<span className="jt-ico"><Phone size={20} /></span>} title="118 상담 전화" subtitle="한국인터넷진흥원 무료 상담" href="tel:118" />}
           <ListRow lead={<span className="jt-ico"><ShieldAlert size={20} /></span>} title="이미 눌렀어요" subtitle="상황별로 할 일" chevron onClick={() => navigate('/m/e/done')} />
         </List>
       </main>

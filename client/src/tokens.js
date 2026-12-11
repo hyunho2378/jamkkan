@@ -23,7 +23,7 @@ export const colors = {
   canvas: ink[0],
   mute: ink[10],
   subtle: ink[0],
-  text: { pri: ink[90], sec: ink[70], meta: ink[60], ter: ink[60], inverse: ink[0] },
+  text: { pri: ink[90], sec: ink[90], meta: ink[90], ter: ink[90], inverse: ink[0] },
   primary: { DEFAULT: brand.blue, hover: brand.blueHover, soft: ink[10], line: ink[20], text: ink[90] },
   signal: { DEFAULT: ink[10] },
   line: { sub: ink[10], def: ink[20], strong: ink[30] },

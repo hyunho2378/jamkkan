@@ -5,7 +5,7 @@
    카드 안 왼쪽 여백 20pt, 목록 행 간격 58pt, 상세 화면 앱 바는 뒤로 단추만(가운데 제목 없음).
    우리 값: 바탕과 카드 색은 실측 그대로, 간격은 4의 배수로 올림(12, 12, 20), 행 높이 64(어르신 글자 18) */
 .mob-root.mob-root.mob-root.mob-root {
-  --m-blue: #191F28; --m-blue-strong: #191F28; --m-blue-ink: #191F28; --m-blue-soft: #F2F4F6; --m-brand: #FF6A13; --m-brand-ink: #E5560A; --m-brand-btn: #F0600E; --m-meta: #6B7684; --m-ink-sub: #4E5968; --m-fill-2: #F2F4F6;
+  --m-blue: #191F28; --m-blue-strong: #191F28; --m-blue-ink: #191F28; --m-blue-soft: #F2F4F6; --m-brand: #FF6A13; --m-brand-ink: #E5560A; --m-brand-btn: #F0600E; --m-meta: #191F28; --m-ink-sub: #191F28; --m-fill-2: #FCFDFD;
   --m-red: #E5560A; --m-red-strong: #E5560A; --m-red-soft: #FFF1E8;
   --m-ink: #191F28; --m-ink-2: #191F28; --m-ink-3: #191F28; --m-ink-disabled: #B0B8C1;
   --m-page: #FCFDFD; --m-canvas: #F2F4F6; --m-fill: #FCFDFD; --m-sep: transparent;
@@ -67,7 +67,7 @@
 .jt-lines li { font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
 .jt-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 16px; }
 .jt-steps li { counter-increment: s; display: flex; align-items: flex-start; gap: 12px; font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
-.jt-steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; margin-top: 0; border-radius: 14px; background: var(--m-fill-2); display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--m-ink); font-variant-numeric: tabular-nums; }
+.jt-steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; margin-top: 0; border-radius: 14px; background: var(--m-ink); color: #FCFDFD !important; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--m-ink); font-variant-numeric: tabular-nums; }
 .jt-text { margin: 0; font-size: 18px; line-height: 28px; color: var(--m-ink); word-break: keep-all; }
 
 /* 입력 카드: 카드 자체가 입력 칸 */
@@ -90,7 +90,7 @@
 /* 아래 탭 바: 토스와 카카오뱅크처럼 화면 폭 전체, 위쪽 모서리만 둥글게, 알약 없음. 선택 탭은 파랑, 나머지는 먹색 */
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom { left: 0; right: 0; padding: 0 0 max(8px, var(--m-safe-bottom)); background: var(--m-page); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(25,31,40,0.06); pointer-events: auto; }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-inner { height: 64px; margin: 0; padding: 0 12px; background: transparent; border-radius: 0; box-shadow: none; justify-content: space-around; align-items: center; }
-.mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item { flex: 1 1 0; height: 56px; padding: 0; gap: 4px; border-radius: 0; background: transparent; color: #B0B8C1; }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item { flex: 1 1 0; height: 56px; padding: 0; gap: 4px; border-radius: 0; background: transparent; color: var(--m-ink); }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item + .mob-nav-item { margin-left: 0; }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom [aria-current='page'] { background: transparent; color: var(--m-brand-ink); }
 .mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0; }
@@ -116,7 +116,7 @@
 .jt-stats dd small { margin-left: 2px; font-size: 14px; font-weight: 400; color: var(--m-meta); }
 
 .jt-chipbtn { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; background: var(--m-fill-2); color: var(--m-ink); font: inherit; font-size: 16px; line-height: 24px; font-weight: 700; cursor: pointer; }
-.jt-chipbtn:disabled { color: #B0B8C1; }
+.jt-chipbtn:disabled { color: var(--m-ink); }
 .jt-input { min-height: 112px; }
 
 .mob-root .mob-row-sub, .mob-root .mob-row .mob-t-sub, .mob-root .mob-row-subtitle { color: var(--m-meta); }
@@ -134,8 +134,8 @@
 .jt-hero .h-mascot { margin-right: -8px; }
 .jt-gauge { display: flex; flex-direction: column; gap: 8px; }
 .jt-gauge .g-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.jt-gauge .g-bar span { height: 8px; border-radius: 4px; background: #E5E8EB; }
-.jt-gauge .g-bar span.on { background: var(--m-ink); }
+.jt-gauge .g-bar span { height: 8px; border-radius: 4px; background: #FFE3D1; }
+.jt-gauge .g-bar span.on { background: var(--m-brand); }
 .jt-gauge .g-bar span.on.danger { background: var(--m-brand); }
 .jt-gauge .g-lab { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .jt-gauge .g-lab span { font-size: 14px; line-height: 20px; color: var(--m-meta); text-align: center; }
@@ -152,3 +152,16 @@
 .mob-root.mob-root .mob-row-lead .jt-mascot { width: 44px !important; height: 44px !important; }
 .mob-root.mob-root .mob-row-lead { background: transparent; color: var(--m-ink); }
 .jt-greet .g-sum { margin: 0; font-size: 16px; line-height: 24px; color: var(--m-ink-sub); word-break: keep-all; }
+
+/* 굵기: 본문 500, 제목과 강조 700. 회색 글자 없음. 줄바꿈은 낱말 단위, 마지막 줄이 한두 글자로 남지 않게 */
+.mob-root { font-weight: 500; }
+.mob-root p, .mob-root li, .mob-root h1, .mob-root h2, .mob-root .mob-t-callout, .mob-root .mob-t-body { word-break: keep-all; text-wrap: pretty; }
+.mob-root .mob-t-body, .mob-root .mob-t-callout, .mob-root .mob-row-title { font-weight: 500; }
+.jt-lead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 20px 4px 24px; }
+.jt-lead .l-title { margin: 0; font-size: 26px; line-height: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--m-ink); text-wrap: balance; }
+.jt-chipbtn { min-height: 56px; border-radius: 16px; background: var(--m-page); font-size: 17px; font-size: 18px; }
+.jt-ico { background: transparent; width: 28px; height: 28px; }
+.jt-gauge .g-lab span { font-weight: 500; }
+.jt-gauge .g-lab span.cur { font-weight: 800; color: var(--m-brand-ink); }
+.ev-reasons li { font-weight: 500; }
+.jt-hero .h-sum { font-weight: 500; }

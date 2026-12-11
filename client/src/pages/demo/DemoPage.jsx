@@ -61,7 +61,7 @@ const SCENES = [
   { sub: '생활지원사는 사기 문자 종류를 하나 고르고, 담당 어르신 24명의 휴대폰에 주의 문자를 보내요.', act: (d, w) => go(w.console, '/console/notice'), target: { frame: 'console', sel: 'button', text: '명에게 보내기' }, dur: 4800,
     after: (d) => find(d.console, 'button', '명에게 보내기')?.click() },
   { sub: '보낸 주의 문자는 어르신 휴대폰의 퍼즈 첫 화면 맨 위에 떠요.', act: (d, w) => go(w.elder, '/m/e'), target: { frame: 'elder', sel: '.mob-list' }, dur: 4400 },
-  { sub: '받은 문자를 화면 캡처해 사진으로 버튼에 올리면, AI 글자 인식이 사진 속 글자를 읽고 같은 기준으로 판정해요.', target: { frame: 'elder', sel: 'button', text: '사진으로' }, dur: 4800 },
+  { sub: '받은 문자를 화면 캡처하고 캡처 사진 고르기 버튼으로 올리면, AI 글자 인식이 사진 속 글자를 읽고 같은 기준으로 판정해요.', target: { frame: 'elder', sel: 'button', text: '캡처 사진 고르기' }, dur: 4800 },
   { sub: '경찰청 통계에서 60대 전화금융사기 피해는 2016년 1,261건, 2025년 5,801건이에요.', act: (d, w) => go(w.console, '/console/data'), target: { frame: 'console', sel: 'main section' }, dur: 5600 },
   { title: 'PAUSE', sub: '어르신은 받은 문자를 판정받고, 가족은 답장하고, 생활지원사는 가족 답이 없는 위험 문자를 확인해요.', card: true, end: true, dur: 5000 }
 ]
