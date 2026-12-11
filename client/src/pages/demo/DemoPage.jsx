@@ -40,16 +40,16 @@ function go(win, path) {
 
 // 장면 목록. target 은 밝힐 곳, act 는 장면 시작 때 하는 행동, after 는 장면 끝 행동, dur 은 장면 길이(ms)
 const SCENES = [
-  { title: '잠깐', sub: '잠깐은 어르신이 받은 문자를 누르기 전에 사기 문자인지 판정해 주는 서비스예요.', card: true, dur: 4200 },
+  { title: 'PAUSE', sub: '퍼즈(PAUSE)는 어르신이 받은 문자를 누르기 전에 사기 문자인지 판정해 주는 서비스예요.', card: true, dur: 4200 },
   { sub: '묵호동에 혼자 사는 박순자 어르신이 자녀를 사칭한 문자를 받았어요. 받은 문자를 복사해 입력 칸에 붙여 넣어요.',
     act: (d) => find(d.elder, 'button.mob-row', '엄마 나야 폰 고장')?.click(), target: { frame: 'elder', sel: 'textarea' }, dur: 5200 },
   { sub: '문자 확인 버튼을 누르면 위험과 의심, 조심, 안전 중 하나로 판정해요.', target: { frame: 'elder', sel: 'button', text: '문자 확인', exact: true }, dur: 3000,
     after: (d) => find(d.elder, 'button', '문자 확인', true)?.click() },
-  { sub: '위험 판정이면 잠깐이가 두 손을 들고 "누르지 말고 지우세요."를 크게 띄워요. 그 아래 4단계 눈금과 할 일이 나와요.', target: { frame: 'elder', sel: '.jam-verdict' }, dur: 4600 },
+  { sub: '위험 판정이면 퍼즈 캐릭터가 두 손을 들고 "누르지 말고 지우세요."를 크게 띄워요. 그 아래 4단계 눈금과 할 일이 나와요.', target: { frame: 'elder', sel: '.jam-verdict' }, dur: 4600 },
   { sub: '문자 속 인터넷 주소는 주황 글자로, 돈이나 급한 일을 재촉하는 말은 굵은 밑줄로 표시해요.', target: { frame: 'elder', sel: '.jt-msg' }, dur: 5200 },
   { sub: '딸에게 보내기 버튼을 누르면 판정 결과와 받은 문자가 딸 휴대폰으로 가요.', target: { frame: 'elder', sel: '.mob-bottom-action' }, dur: 3800,
     after: (d) => find(d.elder, '.mob-bottom-action button')?.click() },
-  { sub: '딸 휴대폰의 잠깐 화면에 어머니가 보낸 확인 요청이 떠요.', target: { frame: 'family', sel: '.mob-list' }, dur: 4200,
+  { sub: '딸 휴대폰의 퍼즈 화면에 어머니가 보낸 확인 요청이 떠요.', target: { frame: 'family', sel: '.mob-list' }, dur: 4200,
     after: (d) => find(d.family, '.mob-list button.mob-row')?.click() },
   { sub: '딸은 판정 결과와 받은 문자를 보고 "누르지 마세요"와 "전화할게요", "괜찮아요" 중 하나로 답해요.', target: { frame: 'family', sel: 'button', text: '누르지 마세요' }, dur: 4600,
     after: (d) => find(d.family, 'button', '누르지 마세요')?.click() },
@@ -60,10 +60,10 @@ const SCENES = [
   { sub: '동별 지도는 동해시 지형 위에 지난 7일 동안 동마다 받은 위험 문자 건수를 막대 높이로 보여 줘요.', act: (d, w) => go(w.console, '/console/map'), target: { frame: 'console', sel: 'aside[aria-label="동별 위험 문자"]' }, dur: 7000 },
   { sub: '생활지원사는 사기 문자 종류를 하나 고르고, 담당 어르신 24명의 휴대폰에 주의 문자를 보내요.', act: (d, w) => go(w.console, '/console/notice'), target: { frame: 'console', sel: 'button', text: '명에게 보내기' }, dur: 4800,
     after: (d) => find(d.console, 'button', '명에게 보내기')?.click() },
-  { sub: '보낸 주의 문자는 어르신 휴대폰의 잠깐 첫 화면 맨 위에 떠요.', act: (d, w) => go(w.elder, '/m/e'), target: { frame: 'elder', sel: '.mob-list' }, dur: 4400 },
+  { sub: '보낸 주의 문자는 어르신 휴대폰의 퍼즈 첫 화면 맨 위에 떠요.', act: (d, w) => go(w.elder, '/m/e'), target: { frame: 'elder', sel: '.mob-list' }, dur: 4400 },
   { sub: '받은 문자를 화면 캡처해 사진으로 버튼에 올리면, AI 글자 인식이 사진 속 글자를 읽고 같은 기준으로 판정해요.', target: { frame: 'elder', sel: 'button', text: '사진으로' }, dur: 4800 },
   { sub: '경찰청 통계에서 60대 전화금융사기 피해는 2016년 1,261건, 2025년 5,801건이에요.', act: (d, w) => go(w.console, '/console/data'), target: { frame: 'console', sel: 'main section' }, dur: 5600 },
-  { title: '잠깐', sub: '어르신은 받은 문자를 판정받고, 가족은 답장하고, 생활지원사는 가족 답이 없는 위험 문자를 확인해요.', card: true, end: true, dur: 5000 }
+  { title: 'PAUSE', sub: '어르신은 받은 문자를 판정받고, 가족은 답장하고, 생활지원사는 가족 답이 없는 위험 문자를 확인해요.', card: true, end: true, dur: 5000 }
 ]
 const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0)
 const startOf = (i) => SCENES.slice(0, i).reduce((a, x) => a + x.dur, 0)
@@ -99,7 +99,7 @@ export default function DemoPage() {
   const reduced = prefersReducedMotion()
   const scene = SCENES[idx]
 
-  useEffect(() => { document.title = '시연 | 잠깐' }, [])
+  useEffect(() => { document.title = '시연 | PAUSE' }, [])
 
   const docs = () => ({
     elder: frames.current.elder?.contentDocument,
@@ -197,7 +197,7 @@ export default function DemoPage() {
       <header className="flex h-16 shrink-0 items-center justify-between gap-4 px-6">
         <div className="flex items-center gap-3">
           <LogoMark size={32} />
-          <h1 className="type-h3 text-text-pri">잠깐 시연</h1>
+          <h1 className="type-h3 text-text-pri">PAUSE 시연</h1>
         </div>
         <nav aria-label="바로 가기" className="flex items-center gap-1">
           <a href={`${BASE}/console`} className="inline-flex h-11 items-center gap-1.5 rounded-md px-3 type-body-sm font-bold text-text-pri hover:bg-mute">콘솔 <ExternalLink size={14} aria-hidden="true" /></a>

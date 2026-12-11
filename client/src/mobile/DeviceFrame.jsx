@@ -96,7 +96,7 @@ export default function DeviceFrameHost() {
     <div className="dev-host">
       <header className="dev-head">
         <div className="dev-title">
-          <h1>잠깐 휴대폰 화면</h1>
+          <h1>PAUSE 휴대폰 화면</h1>
           {unknownDevice && <p role="status">기기 미확인, 오른쪽에서 기기 선택</p>}
         </div>
         <div className="dev-pick" role="radiogroup" aria-label="기기">

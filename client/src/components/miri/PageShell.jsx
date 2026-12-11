@@ -11,7 +11,7 @@ export { todayLabel }
 export default function PageShell({ title, eyebrow, actions = null, hideHeader = false, children, className }) {
   useTopbar({ title, actions: null })
   // KWCAG 제목 제공: 화면마다 다른 문서 제목
-  useEffect(() => { if (title) document.title = `${title} | 잠깐` }, [title])
+  useEffect(() => { if (title) document.title = `${title} | PAUSE` }, [title])
   return (
     <div className={clsx('cq w-full px-4 md:px-6 pt-3 pb-6 lg:px-8 lg:pt-4', className)}>
       {!hideHeader && <PageHeader title={title} meta={eyebrow} action={actions} />}

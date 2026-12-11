@@ -155,7 +155,7 @@ export function ElderHome() {
   return (
     <>
       <header className="jt-brand">
-        <h1 className="jt-logo"><Mascot level="ok" size={32} className="jt-logo-m" />잠깐</h1>
+        <h1 className="jt-logo"><Mascot level="ok" size={32} className="jt-logo-m" />PAUSE</h1>
         <button type="button" className="jt-bell" aria-label={notice ? '새 주의 문자 1건' : '알림'} onClick={() => notice && setNoticeOpen(true)}>
           <Bell size={24} aria-hidden="true" />{notice && <span className="jt-bell-n">1</span>}
         </button>

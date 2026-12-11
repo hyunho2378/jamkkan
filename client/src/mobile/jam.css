@@ -97,7 +97,7 @@
 .mob-root.mob-root.platform-ios { --m-nav-h: 72px; }
 
 /* 2025 대한민국디자인전람회 앱 수상작(솔티즈, 스내피, 플러그) 대조: 자기 로고, 브랜드 색 하나, 상태별 캐릭터, 숫자 묶음.
-   색: 먹색 #191F28(글자와 주 버튼), 주황 #FF6A13(잠깐이와 위험 판정), 보조 글자 #6B7684(시각과 출처 같은 작은 정보만) */
+   색: 먹색 #191F28(글자와 주 버튼), 주황 #FF6A13(퍼즈 캐릭터와 위험 판정), 보조 글자 #6B7684(시각과 출처 같은 작은 정보만) */
 .jt-brand { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 4px 24px; background: var(--m-canvas); }
 .jt-logo { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.04em; color: var(--m-ink); }
 .jt-logo-m { width: 32px; height: 32px; }

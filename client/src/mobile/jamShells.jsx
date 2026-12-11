@@ -45,7 +45,7 @@ export function MobileStart() {
   return (
     <MobileRoot>
       <div className="mob-screen">
-        <AppBar title="잠깐" large />
+        <AppBar title="PAUSE" large />
         <main id="main" className="mob-content no-nav jam-big">
           <List label="화면 고르기">
             <ListRow lead={<UserRound size={24} />} title="어르신 휴대폰" subtitle={`${me.dong} ${me.name}님`} chevron onClick={() => navigate('/m/e')} />
@@ -64,7 +64,7 @@ const ELDER_TABS = [
 ]
 
 export function ElderShell() {
-  usePageTitle('잠깐')
+  usePageTitle('PAUSE')
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const me = useJamStore((s) => s.me)
@@ -85,7 +85,7 @@ export function ElderShell() {
 }
 
 export function FamilyShell() {
-  usePageTitle('잠깐 가족')
+  usePageTitle('PAUSE 가족')
   return (
     <MobileRoot>
       <div className="mob-screen">

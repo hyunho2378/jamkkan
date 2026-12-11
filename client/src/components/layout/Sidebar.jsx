@@ -1,7 +1,6 @@
 // 담당자 메뉴. 한 겹의 왼쪽 메뉴. M3 Navigation Rail Expanded(키트 58016:36670, 폭 220)를 기준으로 폭 220, 접으면 아이콘만 80.
 // 위에서부터 로고와 알림, 담당 업무, 기록과 설정, 공개 화면, 문서함, 맨 아래 사용자. 발령 준비 아래에는 하위 화면을 들여 쓴다.
 import clsx from 'clsx'
-import LogoMark from '../nav/LogoMark.jsx'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import useJamStore from '../../store/useJamStore.js'
 import { STAFF } from '../../lib/jam/seed.js'
@@ -63,9 +62,9 @@ export function SideNav({ collapsed = false, onNavigate, showHeader = true }) {
     <div className="flex h-full min-h-0 flex-col">
       {showHeader && (
         <div className={clsx('flex h-14 shrink-0 items-center', collapsed ? 'justify-center' : 'justify-between pl-5 pr-4')}>
-          <Link to="/console" aria-label="잠깐 홈" className="inline-flex items-center gap-2 text-text-pri">
-            <LogoMark size={32} />
-            {!collapsed && <span className="type-h3">잠깐</span>}
+          <Link to="/console" aria-label="PAUSE 홈" className="inline-flex items-center gap-2 text-text-pri">
+            <img src={`${import.meta.env.BASE_URL}jam/mascot-ok.webp`} width={32} height={32} alt="" aria-hidden="true" />
+            {!collapsed && <span className="type-h3 font-extrabold tracking-tight">PAUSE</span>}
           </Link>
         </div>
       )}
