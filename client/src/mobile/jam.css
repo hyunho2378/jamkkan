@@ -149,3 +149,4 @@
 .mob-root.mob-root .mob-row-lead:has(.jt-mascot), .mob-root.mob-root .mob-row-lead:has(.jt-ico) { width: 44px; min-width: 44px; height: 44px; flex: none; }
 .mob-root.mob-root .mob-row-lead .jt-mascot { width: 44px !important; height: 44px !important; }
 .mob-root.mob-root .mob-row-lead { background: transparent; color: var(--m-ink); }
+.jt-greet .g-sum { margin: 0; font-size: 16px; line-height: 24px; color: var(--m-ink-sub); word-break: keep-all; }

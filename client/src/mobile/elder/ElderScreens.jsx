@@ -166,9 +166,7 @@ export function ElderHome() {
             <p className="g-hi">{meP?.name ? `${meP.name}님,` : ''}<br />누르기 전에<br />먼저 보여 주세요</p>
             <Mascot level="danger" size={104} />
           </div>
-          <dl className="jt-stats">
-            {stats.map((x) => <div key={x.k}><dt>{x.k}</dt><dd>{x.v}<small>건</small></dd></div>)}
-          </dl>
+          {week.length > 0 && <p className="g-sum">이번 주에 문자 {stats[0].v}개를 확인했고, 그중 위험 문자는 {stats[1].v}개였어요.</p>}
         </section>
         {notice && (
           <List label="새 주의 문자">

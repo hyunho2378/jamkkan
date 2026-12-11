@@ -2,7 +2,7 @@
 import clsx from 'clsx'
 import { Link, useNavigate } from 'react-router-dom'
 import PageShell from '../../components/miri/PageShell.jsx'
-import { PageHeader, StatusBand, NumberFlow, Section, LinkRow, SummaryRows } from '../../components/console/index.js'
+import { PageHeader, StatusBand, Section, LinkRow, SummaryRows } from '../../components/console/index.js'
 import VillageBars from '../../components/dashboard/VillageBars.jsx'
 import Button from '../../components/ui/Button.jsx'
 import useJamStore from '../../store/useJamStore.js'
@@ -29,12 +29,7 @@ export default function OverviewPage() {
           action={<Button as={Link} to="/console/requests">확인 요청함</Button>}>
           {o.todo > 0 ? `위험한데 가족 답이 없는 요청 ${o.todo}건${o.clicked ? `, 이미 누른 어르신 ${o.clicked}명` : ''}` : '모든 위험 문자에 가족 답장 완료'}
         </StatusBand>
-        <NumberFlow cards items={[
-          { label: '오늘 확인한 문자', value: o.today, unit: '건' },
-          { label: '위험이나 의심 판정', value: o.risky, unit: '건', tone: o.risky ? 'danger' : undefined },
-          { label: '가족이 답함', value: o.replied, unit: '건' },
-          { label: '생활지원사 확인 필요', value: o.todo, unit: '건', tone: o.todo ? 'danger' : undefined }
-        ]} />
+        <p className="type-body text-text-pri">오늘 어르신이 확인한 문자는 {o.today}건이고, 그중 위험이나 의심 판정은 {o.risky}건이에요. 가족이 답한 요청은 {o.replied}건, 생활지원사가 확인할 요청은 {o.todo}건이에요.</p>
         <div className={clsx('grid min-w-0 gap-x-10 gap-y-8',
           "cq-lg:[grid-template-columns:minmax(0,1fr)_22rem]",
           "cq-xl:[grid-template-columns:17rem_minmax(0,1fr)_24rem]")}>

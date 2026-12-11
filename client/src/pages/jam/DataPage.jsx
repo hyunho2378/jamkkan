@@ -1,6 +1,6 @@
 // 피해 통계. 경찰청 전화금융사기 피해자 연령별 현황 원값
 import PageShell from '../../components/miri/PageShell.jsx'
-import { PageHeader, StatusBand, Section, NumberFlow } from '../../components/console/index.js'
+import { PageHeader, StatusBand, Section } from '../../components/console/index.js'
 import BarChart from '../../components/dashboard/BarChart.jsx'
 import { AGE_KEYS, AGE_ROWS } from '../../lib/jam/stats.js'
 
@@ -19,12 +19,7 @@ export default function DataPage() {
       <PageHeader title="전화금융사기 피해자 연령별" meta="2016년부터 2025년" />
       <div className="grid gap-8">
         <StatusBand tag={`60대 ${times}배`} tone="danger">60대 피해 {first.year}년 {fmt(first.v[4])}건에서 {last.year}년 {fmt(s60)}건, 모든 연령 중 가장 많음</StatusBand>
-        <NumberFlow cards items={[
-          { label: `${last.year}년 전체 피해`, value: fmt(total), unit: '건' },
-          { label: '60대', value: fmt(s60), unit: '건', tone: 'danger' },
-          { label: '70대 이상', value: fmt(s70), unit: '건' },
-          { label: '60대 이상 비중', value: share, unit: '%', tone: 'danger' }
-        ]} />
+        <p className="type-body text-text-pri">{last.year}년 전체 피해는 {fmt(total)}건이고, 60대가 {fmt(s60)}건, 70대 이상이 {fmt(s70)}건이에요. 60대 이상이 전체의 {share}%예요.</p>
         <Section title="60대와 70대 이상 피해 건수">
           <BarChart height={280} ariaLabel="연도별 60대와 70대 이상 피해 건수" groups={AGE_ROWS.map((r) => ({
             label: String(r.year),
