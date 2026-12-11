@@ -74,8 +74,7 @@ export function FamilyRequest() {
             <ul className="jt-lines">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
           </section>
         )}
-        <section className="jt-card">
-        <h2>{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : `${parentWord(p.family)}께 답장`}</h2>
+        <h2 className="jam-sec">{req.family.status === 'replied' ? `보낸 답장: ${req.family.reply}` : `${parentWord(p.family)}께 답장`}</h2>
         <div className="jt-replies">
           {REPLIES.map(({ key, icon: Icon, variant }) => (
             <Button key={key} block variant="tonal" className="jam-reply" onClick={() => send(key)} aria-pressed={req.family.reply === key}>
@@ -83,7 +82,6 @@ export function FamilyRequest() {
             </Button>
           ))}
         </div>
-        </section>
       </main>
     </>
   )

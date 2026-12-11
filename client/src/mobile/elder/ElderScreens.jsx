@@ -50,7 +50,7 @@ export function Verdict({ result, text }) {
   const Icon = LEVEL_ICON[result.level]
   return (
     <>
-      <section className="jt-hero jam-verdict" aria-live="polite">
+      <section className="jt-card jt-hero jam-verdict" aria-live="polite">
         <div className="h-row">
           <Icon className={clsx('h-icon', result.level)} strokeWidth={2.4} aria-hidden="true" />
           <p className={clsx('h-label', result.level)}>{result.label}</p>
@@ -114,8 +114,9 @@ export function ElderHome() {
           </List>
         )}
         <section className="jt-card">
-        <label htmlFor="msg" className="jt-field-label">받은 문자</label>
-        <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={6} />
+          <label htmlFor="msg" className="jt-field-label">받은 문자</label>
+          <textarea id="msg" className="jt-input" value={text} onChange={(e) => { setText(e.target.value); setSource('붙여넣기') }} rows={5} />
+        </section>
         <div className="jt-two">
           <Button variant="tonal" onClick={paste}><ClipboardPaste size={22} aria-hidden="true" /> 붙여넣기</Button>
           <Button variant="tonal" onClick={() => fileRef.current?.click()} disabled={ocr !== null}><Camera size={22} aria-hidden="true" /> 사진으로</Button>
@@ -128,13 +129,14 @@ export function ElderHome() {
           </div>
         )}
         <Button block onClick={check} disabled={!text.trim() || ocr !== null}>문자 확인</Button>
+        <section className="jt-card list">
+          <h2>연습용 문자</h2>
+          <List label="연습용 문자">
+            {SAMPLES.slice(0, 6).concat(SAMPLES.slice(10)).map((s) => (
+              <ListRow key={s.id} title={s.title} chevron onClick={() => pick(s)} />
+            ))}
+          </List>
         </section>
-        <h2 className="jam-sec">연습용 문자</h2>
-        <List label="연습용 문자">
-          {SAMPLES.slice(0, 6).concat(SAMPLES.slice(10)).map((s) => (
-            <ListRow key={s.id} title={s.title} chevron onClick={() => pick(s)} />
-          ))}
-        </List>
       </main>
       <Sheet open={noticeOpen} onClose={() => setNoticeOpen(false)} title={notice?.title || '주의 문자'}>
         <p className="jt-msg">{notice?.body}</p>
