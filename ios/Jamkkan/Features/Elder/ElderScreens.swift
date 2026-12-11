@@ -2,6 +2,7 @@ import PhotosUI
 import SwiftUI
 
 // 어르신 화면: 문자 확인 홈, 판독 결과, 이미 눌렀어요, 지난 확인.
+// 배치는 웹 client/src/mobile/elder/ElderScreens.jsx 와 같다.
 
 // MARK: 문자 확인 홈
 
@@ -15,14 +16,7 @@ struct CheckHomeView: View {
             CheckHomeContent(photo: $photo, reading: reading)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(DS.Palette.bgBase)
-        .navigationTitle("문자 확인")
-        .toolbar {
-            if !router.draft.isEmpty {
-                Button("지우기") { router.draft = "" }
-                    .font(DS.Font.bodyBold)
-            }
-        }
+        .rootChrome("잠깐")
         .onChange(of: photo) { _, item in
             guard let item else { return }
             reading = true
@@ -40,36 +34,46 @@ struct CheckHomeView: View {
     }
 }
 
-/// 홈 화면 안쪽(입력 칸, 단추, 예시 문자)
+/// 홈 화면 안쪽(큰 제목, 입력 카드, 단추, 연습용 문자)
 struct CheckHomeContent: View {
     @Environment(Router.self) private var router
     @Binding var photo: PhotosPickerItem?
     var reading: Bool
     @FocusState private var focused: Bool
 
-    private let quick = ["family", "traffic", "parcel", "real-parcel"]
+    /// 웹과 같은 연습용 문자: 예시 앞 여섯 개와 진짜 문자 두 개
+    private var practice: [Sample] { Array(Samples.all.prefix(6)) + Array(Samples.all.dropFirst(10)) }
 
     var body: some View {
         @Bindable var router = router
-            VStack(spacing: DS.Space.l) {
+        VStack(alignment: .leading, spacing: 0) {
+            LargeTitleHeader(title: "잠깐") {
+                if !router.draft.isEmpty {
+                    Button("지우기") { router.draft = "" }
+                        .font(DS.Font.button.font)
+                        .foregroundStyle(DS.Palette.primary)
+                        .frame(minHeight: DS.Size.touch)
+                }
+            }
+
+            PageStack {
                 Card {
-                    ZStack(alignment: .topLeading) {
-                        if router.draft.isEmpty {
-                            Text("받은 문자를 길게 눌러 붙여 넣어요")
-                                .font(DS.Font.input)
-                                .foregroundStyle(DS.Palette.textSecondary)
-                                .padding(.top, 8)
-                                .padding(.leading, 5)
-                                .allowsHitTesting(false)
-                        }
-                        TextEditor(text: $router.draft)
-                            .font(DS.Font.input)
-                            .foregroundStyle(DS.Palette.textPrimary)
-                            .scrollContentBackground(.hidden)
-                            .focused($focused)
-                            .frame(height: 200)
-                            .accessibilityLabel("받은 문자")
-                    }
+                    Text("받은 문자")
+                        .jamText(DS.Font.cardTitle)
+                        .foregroundStyle(DS.Palette.textPrimary)
+                        .accessibilityHidden(true)
+                    TextEditor(text: $router.draft)
+                        .font(DS.Font.body.font)
+                        .lineSpacing(DS.Font.body.line - DS.Font.body.size * 1.193)
+                        .foregroundStyle(DS.Palette.textPrimary)
+                        .scrollContentBackground(.hidden)
+                        .background(Color.clear)
+                        .focused($focused)
+                        .frame(minHeight: 140)
+                        // 글자 칸 자체 여백(좌우 5, 위아래 8)을 지워 글자 시작선을 32에 맞춘다.
+                        .padding(.horizontal, -5)
+                        .padding(.vertical, -8)
+                        .accessibilityLabel("받은 문자")
                 }
 
                 HStack(spacing: DS.Space.m) {
@@ -80,12 +84,13 @@ struct CheckHomeContent: View {
                     } label: {
                         Label("붙여넣기", systemImage: "doc.on.clipboard")
                     }
-                    .buttonStyle(BigButtonStyle(tone: .secondary))
+                    .buttonStyle(BigButtonStyle(tone: .surface))
 
                     PhotosPicker(selection: $photo, matching: .images) {
-                        Label("사진으로", systemImage: "camera.viewfinder")
+                        Label("사진으로", systemImage: "camera")
                     }
-                    .buttonStyle(BigButtonStyle(tone: .secondary))
+                    .buttonStyle(BigButtonStyle(tone: .surface))
+                    .disabled(reading)
                 }
 
                 Button {
@@ -104,36 +109,18 @@ struct CheckHomeContent: View {
                 .buttonStyle(BigButtonStyle())
                 .disabled(router.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || reading)
 
-                SectionTitle(text: "연습용 문자")
-                Card(padding: 0) {
-                    VStack(spacing: 0) {
-                        ForEach(quick, id: \.self) { id in
-                            if let s = Samples.all.first(where: { $0.id == id }) {
-                                Button {
-                                    router.draft = s.text
-                                } label: {
-                                    HStack {
-                                        Text(s.title)
-                                            .font(DS.Font.body)
-                                            .foregroundStyle(DS.Palette.textPrimary)
-                                        Spacer()
-                                        Image(systemName: "arrow.up.doc")
-                                            .font(.system(size: 18, weight: .bold))
-                                            .foregroundStyle(DS.Palette.primary)
-                                    }
-                                    .padding(.horizontal, DS.Space.l)
-                                    .frame(minHeight: 56)
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                            }
+                ListCard(title: "연습용 문자") {
+                    ForEach(practice) { s in
+                        Button {
+                            router.draft = s.text
+                        } label: {
+                            ListRow(title: s.title, chevron: true)
                         }
+                        .buttonStyle(RowPressStyle())
                     }
-                    .padding(.vertical, DS.Space.xs)
                 }
             }
-            .padding(.horizontal, DS.Space.page)
-            .padding(.bottom, DS.Space.xxl)
+        }
     }
 }
 
@@ -146,6 +133,7 @@ struct ResultView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 ResultContent(analysis: analysis)
+                    .padding(.top, DS.Space.s)
             }
             .onAppear {
                 if let anchor = Router.launchAnchor() {
@@ -153,131 +141,98 @@ struct ResultView: View {
                 }
             }
         }
-        .background(DS.Palette.bgBase)
-        .navigationTitle("판정 결과")
-        .inlineTitle()
+        .safeAreaInset(edge: .bottom, spacing: 0) { ResultBottomBar(analysis: analysis) }
+        .detailChrome("확인 결과")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) { ListenButton(analysis: analysis) }
+        }
         .onDisappear { Speaker.shared.stop() }
     }
 }
 
-/// 결과 화면 안쪽(등급 카드, 표시한 문자, 이유, 확인 방법, 할 일)
+/// 앱 바 오른쪽 듣기 단추(파랑 글자)
+struct ListenButton: View {
+    let analysis: Analysis
+    @State private var speaker = Speaker.shared
+
+    var body: some View {
+        Button { speaker.toggle(analysis) } label: {
+            HStack(spacing: DS.Space.xs) {
+                Image(systemName: speaker.speaking ? "stop.fill" : "speaker.wave.2.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                Text(speaker.speaking ? "멈춤" : "듣기")
+                    .font(DS.Font.button.font)
+            }
+            .foregroundStyle(DS.Palette.primary)
+            .frame(minHeight: DS.Size.touch)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(speaker.speaking ? "멈춤" : "듣기")
+    }
+}
+
+/// 결과 화면 안쪽: 판정과 지금 할 일, 가족 답장, 수상한 부분, 전화와 이미 눌렀어요
 struct ResultContent: View {
     let analysis: Analysis
     @Environment(Router.self) private var router
-    @State private var speaker = Speaker.shared
 
     var body: some View {
         let a = analysis
         let sent = router.request(for: a)
-                VStack(spacing: DS.Space.l) {
-                    VerdictCard(analysis: a)
+        PageStack {
+            VerdictCard(analysis: a, steps: a.actions)
+                .id("actions")
 
-                    HStack(spacing: DS.Space.m) {
-                        Button { speaker.toggle(a) } label: {
-                            Label(speaker.speaking ? "그만 듣기" : "소리로 듣기", systemImage: speaker.speaking ? "stop.fill" : "speaker.wave.2.fill")
-                        }
-                        .buttonStyle(BigButtonStyle(tone: .secondary))
-
-                        Button { router.sendToFamily(a) } label: {
-                            Label(sent == nil ? "가족에게 묻기" : "가족에게 보냈어요", systemImage: sent == nil ? "paperplane.fill" : "checkmark")
-                        }
-                        .buttonStyle(BigButtonStyle())
-                        .disabled(sent != nil)
+            if let sent {
+                ListCard {
+                    if let reply = sent.reply {
+                        ListRow(icon: "arrowshape.turn.up.left.fill", title: "\(Story.familyRel): \(reply.text)",
+                                subtitle: "\(Story.familyName)님, \(Story.ago(sent.repliedAt ?? sent.at))")
+                    } else {
+                        ListRow(icon: "arrowshape.turn.up.left.fill", title: "\(Story.familyRel)에게 보냈어요", subtitle: "답장을 기다리는 중")
                     }
-
-                    if let reply = sent?.reply {
-                        Card {
-                            Text("가족 답장")
-                                .font(DS.Font.caption)
-                                .foregroundStyle(DS.Palette.textSecondary)
-                            Text(reply.text)
-                                .font(DS.Font.title)
-                                .foregroundStyle(reply == .fine ? DS.Palette.ok : DS.Palette.danger)
-                        }
-                    }
-
-                    SectionTitle(text: "문자에서 표시한 부분")
-                    Card {
-                        Text(Highlight.attributed(a))
-                            .font(DS.Font.body)
-                            .lineSpacing(6)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .textSelection(.enabled)
-                    }
-
-                    SectionTitle(text: "받은 문자에서 수상한 부분").id("reasons")
-                    Card { NumberedList(items: a.reasons) }
-
-                    SectionTitle(text: "진짜인지 확인하는 방법").id("verify")
-                    Card {
-                        Text(a.verify)
-                            .font(DS.Font.body)
-                            .foregroundStyle(DS.Palette.textPrimary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-
-                    SectionTitle(text: "지금 할 일").id("actions")
-                    Card { NumberedList(items: a.actions) }
-
-                    VStack(spacing: DS.Space.m) {
-                        if a.tel, let url = URL(string: "tel:118") {
-                            Link(destination: url) {
-                                Label("118 상담 전화", systemImage: "phone.fill")
-                            }
-                            .buttonStyle(BigButtonStyle())
-                        }
-                        ShareLink(item: shareText(a)) {
-                            Label("문자로 가족에게 보내기", systemImage: "square.and.arrow.up")
-                        }
-                        .buttonStyle(BigButtonStyle(tone: .secondary))
-                        Button { router.select(.done) } label: {
-                            Label("이미 눌렀어요", systemImage: "hand.tap.fill")
-                        }
-                        .buttonStyle(BigButtonStyle(tone: .secondary))
-                    }
-                    .padding(.top, DS.Space.s)
-                    .id("end")
                 }
-                .padding(.horizontal, DS.Space.page)
-                .padding(.top, DS.Space.s)
-                .padding(.bottom, DS.Space.xxl)
-    }
+            }
 
-    private func shareText(_ a: Analysis) -> String {
-        "[잠깐 확인] \(a.label)\n\(a.summary)\n\n받은 문자\n\(Engine.defang(a.text))"
+            EvidenceCard(analysis: a)
+                .id("reasons")
+
+            ListCard {
+                if a.tel, let url = URL(string: "tel:118") {
+                    Link(destination: url) {
+                        ListRow(icon: "phone.fill", title: "118 상담 전화", subtitle: "한국인터넷진흥원, 무료")
+                    }
+                    .buttonStyle(RowPressStyle())
+                }
+                Button { router.select(.done) } label: {
+                    ListRow(icon: "exclamationmark.shield.fill", title: "이미 눌렀어요", chevron: true)
+                }
+                .buttonStyle(RowPressStyle())
+            }
+            .id("end")
+        }
     }
 }
 
-/// 등급 카드. 등급 색 면 위에 판정과 할 일을 크게 쓴다.
-struct VerdictCard: View {
+/// 결과 화면 아래 고정 단추 하나: 가족에게 보내기, 보낸 뒤에는 다른 문자 확인
+struct ResultBottomBar: View {
     let analysis: Analysis
-    var compact = false
+    @Environment(Router.self) private var router
 
     var body: some View {
-        let l = analysis.level
-        VStack(alignment: .leading, spacing: DS.Space.s) {
-            HStack(spacing: DS.Space.m) {
-                Image(systemName: l.symbol)
-                    .font(.system(size: compact ? 26 : 34, weight: .bold))
-                    .accessibilityHidden(true)
-                Text(analysis.label)
-                    .font(compact ? DS.Font.title : DS.Font.display)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+        Group {
+            if router.request(for: analysis) == nil {
+                Button("\(Story.familyRel)에게 보내기") {
+                    withAnimation(DS.Motion.standard) { router.sendToFamily(analysis) }
+                }
+            } else {
+                Button("다른 문자 확인") { router.newCheck() }
             }
-            Text(analysis.inst)
-                .font(DS.Font.headline)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(analysis.summary)
-                .font(DS.Font.body)
-                .fixedSize(horizontal: false, vertical: true)
         }
-        .foregroundStyle(l.onColor)
-        .padding(compact ? DS.Space.l : DS.Space.xl)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(l.color, in: RoundedRectangle(cornerRadius: DS.Radius.base, style: .continuous))
-        .shadow(color: DS.Shadow.color, radius: DS.Shadow.radius, y: DS.Shadow.y)
-        .accessibilityElement(children: .combine)
+        .buttonStyle(BigButtonStyle())
+        .padding(DS.Space.page)
+        .frame(maxWidth: .infinity)
+        .background(DS.Palette.bgBase)
     }
 }
 
@@ -285,17 +240,26 @@ struct VerdictCard: View {
 
 struct DoneListView: View {
     var body: some View {
-        List {
-            Section {
-                ForEach(Samples.done) { c in
-                    NavigationLink(value: Route.doneDetail(c.id)) {
-                        DoneRow(c: c)
+        ScrollView { DoneListContent() }
+            .rootChrome("이미 눌렀어요")
+    }
+}
+
+struct DoneListContent: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            LargeTitleHeader(title: "이미 눌렀어요")
+            PageStack {
+                ListCard {
+                    ForEach(Samples.done) { c in
+                        NavigationLink(value: Route.doneDetail(c.id)) {
+                            DoneRow(c: c)
+                        }
+                        .buttonStyle(RowPressStyle())
                     }
                 }
             }
         }
-        .groupedList()
-        .navigationTitle("이미 눌렀어요")
     }
 }
 
@@ -303,19 +267,7 @@ struct DoneRow: View {
     let c: DoneCase
 
     var body: some View {
-                        HStack(spacing: DS.Space.l) {
-                            Image(systemName: symbol(c.id))
-                                .font(.system(size: 20, weight: .bold))
-                                .foregroundStyle(DS.Palette.textInverse)
-                                .frame(width: 40, height: 40)
-                                .background(c.id == "sent" ? DS.Palette.danger : DS.Palette.primary,
-                                            in: RoundedRectangle(cornerRadius: DS.Radius.base * 0.6, style: .continuous))
-                            Text(c.title)
-                                .font(DS.Font.bodyBold)
-                                .foregroundStyle(DS.Palette.textPrimary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .frame(minHeight: 64)
+        ListRow(icon: symbol(c.id), title: c.title, chevron: true)
     }
 
     private func symbol(_ id: String) -> String {
@@ -332,10 +284,11 @@ struct DoneDetailView: View {
     let id: String
 
     var body: some View {
-        ScrollView { DoneDetailContent(id: id) }
-            .background(DS.Palette.bgBase)
-            .navigationTitle("할 일")
-            .inlineTitle()
+        ScrollView {
+            DoneDetailContent(id: id)
+                .padding(.top, DS.Space.s)
+        }
+        .detailChrome("할 일")
     }
 }
 
@@ -344,43 +297,50 @@ struct DoneDetailContent: View {
 
     var body: some View {
         let c = Samples.done.first { $0.id == id } ?? Samples.done[0]
-            VStack(alignment: .leading, spacing: DS.Space.l) {
-                Text(c.title)
-                    .font(DS.Font.title)
-                    .foregroundStyle(DS.Palette.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, DS.Space.s)
-                Card { NumberedList(items: c.steps, tint: c.tel == "112" ? DS.Palette.danger : DS.Palette.primary) }
-                if let url = URL(string: "tel:\(c.tel)") {
-                    Link(destination: url) {
-                        Label(c.telLabel, systemImage: "phone.fill")
-                    }
-                    .buttonStyle(BigButtonStyle(tone: c.tel == "112" ? .danger : .primary))
+        PageStack {
+            Text(c.title)
+                .jamText(DS.Font.pageTitle)
+                .foregroundStyle(DS.Palette.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, DS.Space.card)
+                .accessibilityAddTraits(.isHeader)
+            Card { NumberedList(items: c.steps) }
+            if let url = URL(string: "tel:\(c.tel)") {
+                Link(destination: url) {
+                    Label(c.telLabel, systemImage: "phone.fill")
                 }
+                .buttonStyle(BigButtonStyle())
             }
-            .padding(.horizontal, DS.Space.page)
-            .padding(.bottom, DS.Space.xxl)
+        }
     }
 }
 
 // MARK: 지난 확인
 
 struct HistoryView: View {
+    var body: some View {
+        ScrollView { HistoryContent() }
+            .rootChrome("지난 확인")
+    }
+}
+
+struct HistoryContent: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        List {
-            Section {
-                ForEach(router.history) { r in
-                    Button { router.open(r) } label: {
-                        HistoryRow(record: r)
+        VStack(alignment: .leading, spacing: 0) {
+            LargeTitleHeader(title: "지난 확인")
+            PageStack {
+                ListCard {
+                    ForEach(router.history) { r in
+                        Button { router.open(r) } label: {
+                            HistoryRow(record: r)
+                        }
+                        .buttonStyle(RowPressStyle())
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
-        .groupedList()
-        .navigationTitle("지난 확인")
     }
 }
 
@@ -389,27 +349,8 @@ struct HistoryRow: View {
 
     var body: some View {
         let a = record.analysis
-        HStack(alignment: .top, spacing: DS.Space.l) {
-            LevelBadge(level: a.level)
-            VStack(alignment: .leading, spacing: DS.Space.xs) {
-                Text(a.label)
-                    .font(DS.Font.bodyBold)
-                    .foregroundStyle(DS.Palette.textPrimary)
-                Text(a.text)
-                    .font(DS.Font.caption)
-                    .foregroundStyle(DS.Palette.textSecondary)
-                    .lineLimit(2)
-                Text(record.time)
-                    .font(DS.Font.caption)
-                    .foregroundStyle(DS.Palette.textSecondary)
-            }
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(DS.Palette.textSecondary)
-                .padding(.top, 4)
+        ListRow(title: a.summary.isEmpty ? a.label : a.summary, subtitle: record.time, chevron: true) {
+            LevelTag(level: a.level)
         }
-        .padding(.vertical, DS.Space.s)
-        .contentShape(Rectangle())
     }
 }

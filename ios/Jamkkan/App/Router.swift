@@ -67,10 +67,20 @@ enum Reply: String, CaseIterable, Hashable {
 /// 어르신이 가족에게 보낸 확인 요청
 struct FamilyRequest: Identifiable, Hashable {
     let id = UUID()
+    /// 가족이 부르는 말(어머니, 아버지)
     let from: String
+    /// 이름(확인 요청 머리줄)
+    let name: String
     let time: String
+    /// 보낸 시각(몇 분 전 표시)
+    let at: Date
     let analysis: Analysis
     var reply: Reply?
+    /// 답장한 시각
+    var repliedAt: Date?
+
+    /// 보낸 지 얼마나 됐는지. 웹 ago() 와 같은 규칙.
+    func ago(now: Date = Date()) -> String { Story.ago(at, now: now) }
 }
 
 @Observable
@@ -100,7 +110,7 @@ final class Router {
     /// 어르신 화면에서 가족에게 확인을 부탁한다(시연용 같은 앱 안 가족 탭으로 들어간다).
     func sendToFamily(_ a: Analysis) {
         guard request(for: a) == nil else { return }
-        requests.insert(FamilyRequest(from: Story.elderName, time: Story.now(), analysis: a, reply: nil), at: 0)
+        requests.insert(FamilyRequest(from: Story.elderName, name: Story.elderFullName, time: Story.now(), at: Date(), analysis: a, reply: nil), at: 0)
     }
 
     func request(for a: Analysis) -> FamilyRequest? {
@@ -114,6 +124,15 @@ final class Router {
     func answer(_ id: UUID, with reply: Reply) {
         guard let i = requests.firstIndex(where: { $0.id == id }) else { return }
         requests[i].reply = reply
+        requests[i].repliedAt = Date()
+    }
+
+    /// 결과 화면에서 다른 문자를 확인하러 홈으로 돌아간다.
+    func newCheck() {
+        draft = ""
+        checkPath = []
+        historyPath = []
+        tab = .check
     }
 
     func select(_ t: Tab) {

@@ -63,7 +63,8 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
             speaking = false
             return
         }
-        let lines = [a.label, a.inst, a.summary] + a.reasons.prefix(3) + ["진짜인지 확인하는 방법.", a.verify]
+        // 웹 결과 화면 듣기와 같이 판정, 할 일, 요약, 수상한 이유를 읽는다.
+        let lines = [a.label, a.inst, a.summary] + a.reasons
         let u = AVSpeechUtterance(string: lines.joined(separator: " "))
         u.voice = AVSpeechSynthesisVoice(language: "ko-KR")
         u.rate = 0.45

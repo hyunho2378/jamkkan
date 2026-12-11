@@ -101,3 +101,13 @@
 .jt-hero .h-steps li { font-size: 20px; line-height: 28px; font-weight: 700; }
 .jt-hero .h-steps li::before { width: 20px; }
 .ev-reasons { margin-top: 8px; }
+
+/* 아래 탭 바: 토스와 카카오뱅크처럼 화면 폭 전체, 위쪽 모서리만 둥글게, 알약 없음. 선택 탭은 파랑, 나머지는 먹색 */
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom { left: 0; right: 0; padding: 0 0 max(8px, var(--m-safe-bottom)); background: var(--m-page); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(25,31,40,0.06); pointer-events: auto; }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-inner { height: 64px; margin: 0; padding: 0 12px; background: transparent; border-radius: 0; box-shadow: none; justify-content: space-around; align-items: center; }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item { flex: 1 1 0; height: 56px; padding: 0; gap: 4px; border-radius: 0; background: transparent; color: var(--m-ink); }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-item + .mob-nav-item { margin-left: 0; }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom [aria-current='page'] { background: transparent; color: var(--m-blue); }
+.mob-root.mob-root.platform-ios .mob-nav.nav-bottom .mob-nav-label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0; }
+.mob-root.mob-root.platform-ios .mob-nav-pill svg { width: 24px; height: 24px; }
+.mob-root.mob-root.platform-ios { --m-nav-h: 72px; }
