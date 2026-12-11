@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>잠깐</title>
+<meta name="description" content="받은 문자를 누르기 전에 붙여 넣으면 위험한 이유와 확인하는 방법을 쉬운 말로 알려 줍니다.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>잠깐</h1>
+    <button class="btn" id="btnSize" type="button" aria-pressed="false">글씨 크게</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button class="btn" id="tabCheck" type="button" role="tab" aria-selected="true">문자 확인</button>
+    <button class="btn" id="tabDone" type="button" role="tab" aria-selected="false">이미 눌렀어요</button>
+  </nav>
+
+  <main>
+    <section id="viewCheck">
+      <div id="inputBox">
+        <textarea class="field" id="msg" aria-label="받은 문자" placeholder="받은 문자를 여기에 붙여 넣으세요" autocomplete="off"></textarea>
+        <div class="row">
+          <button class="btn primary" id="btnGo" type="button">확인하기</button>
+          <button class="btn" id="btnPaste" type="button">붙여넣기</button>
+          <button class="btn" id="btnClear" type="button">지우기</button>
+        </div>
+        <h2>예시로 해 보기</h2>
+        <ul class="samples" id="samples"></ul>
+      </div>
+
+      <div id="result" hidden aria-live="polite">
+        <div class="verdict" id="verdict">
+          <div class="v-label" id="vLabel"></div>
+          <div class="v-summary" id="vSummary"></div>
+          <div class="v-inst" id="vInst"></div>
+        </div>
+        <div id="echoBox">
+          <h2>문자에서 표시한 부분</h2>
+          <p class="echo" id="echo"></p>
+        </div>
+        <div id="reasonBox">
+          <h2>이렇게 보여요</h2>
+          <ol class="list" id="reasons"></ol>
+        </div>
+        <h2>진짜인지 확인하는 방법</h2>
+        <p class="verify" id="verify"></p>
+        <h2>지금 할 일</h2>
+        <ol class="list" id="actions"></ol>
+        <div class="row" id="resultBtns">
+          <button class="btn primary" id="btnShare" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+            가족에게 보내기
+          </button>
+          <button class="btn" id="btnSpeak" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            소리로 듣기
+          </button>
+          <a class="btn danger" id="btnTel" href="tel:118" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            118에 전화하기
+          </a>
+          <button class="btn" id="btnAgain" type="button">다른 문자 확인</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewDone" hidden>
+      <h2 class="first">어디까지 했어요</h2>
+      <div class="choices" id="choices"></div>
+      <div id="doneSteps" hidden>
+        <h2>이렇게 해요</h2>
+        <ol class="list" id="doneList"></ol>
+        <a class="btn danger tel" id="doneTel" href="tel:118">118에 전화하기</a>
+      </div>
+    </section>
+  </main>
+  <div class="foot"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

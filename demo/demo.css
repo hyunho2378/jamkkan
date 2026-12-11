@@ -1,0 +1,41 @@
+html, body { height: 100%; background: var(--ink); overflow: hidden; }
+body { display: flex; flex-direction: column; }
+#viewport { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; background: var(--blue); transform-origin: 0 0; overflow: hidden; }
+#stage.land { width: 1280px; height: 720px; }
+#stage.port { width: 720px; height: 1280px; }
+
+.copy { position: absolute; color: var(--white); }
+.land .copy { left: 72px; top: 0; width: 540px; height: 600px; display: flex; align-items: center; }
+.port .copy { left: 48px; top: 40px; width: 624px; height: 190px; display: flex; align-items: center; }
+#head { font: 800 56px/1.15 var(--font); letter-spacing: -0.03em; transition: opacity 0.35s ease, transform 0.35s ease; }
+.port #head { font-size: 46px; }
+#head.out { opacity: 0; transform: translateY(12px); }
+
+.device { position: absolute; padding: 12px; background: var(--ink); border-radius: 40px; box-shadow: var(--sh-2); }
+.land .device { left: 728px; top: 24px; }
+.port .device { left: 144px; top: 250px; }
+.screen { position: relative; overflow: hidden; border-radius: 28px; background: var(--white); }
+.land .screen { width: 340px; height: 548px; }
+.port .screen { width: 408px; height: 700px; }
+#app { width: 100%; height: 100%; display: block; background: var(--white); }
+#overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#spot { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 14px; opacity: 0; box-shadow: 0 0 0 4px var(--yellow), 0 0 0 1200px rgba(17, 24, 39, 0.62); transition: left 0.4s ease, top 0.4s ease, width 0.4s ease, height 0.4s ease, opacity 0.3s ease; }
+#bubble { position: absolute; left: 12px; right: 12px; padding: 10px 14px; border-radius: 12px; background: var(--yellow); color: var(--ink); font: 800 17px/1.35 var(--font); letter-spacing: -0.02em; box-shadow: var(--sh-2); opacity: 0; transition: opacity 0.3s ease, top 0.4s ease; text-align: center; }
+#cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; opacity: 0; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; filter: drop-shadow(0 2px 3px rgba(17, 24, 39, 0.35)); }
+#ripple { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--yellow); opacity: 0; transform: scale(0.2); }
+#ripple.go { animation: rip 0.55s ease-out; }
+@keyframes rip { 0% { opacity: 0.9; transform: scale(0.2); } 100% { opacity: 0; transform: scale(1.4); } }
+
+#sub { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; color: var(--white); background: rgba(17, 24, 39, 0.82); padding: 14px 24px; border-radius: 14px; font: 700 28px/1.45 var(--font); letter-spacing: -0.02em; transition: opacity 0.25s ease; }
+.land #sub { bottom: 28px; width: 1100px; max-width: calc(100% - 80px); }
+.port #sub { bottom: 40px; width: 640px; font-size: 30px; }
+#sub:empty, #sub.off { opacity: 0; }
+
+#bar { flex: none; background: var(--ink); padding: 10px 16px 14px; }
+#prog { height: 6px; border-radius: 3px; background: #374151; overflow: hidden; }
+#progFill { height: 100%; width: 0; background: var(--yellow); transition: width 0.6s ease; }
+.ctrls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.ctrls .btn { min-height: 44px; padding: 0 16px; font-size: 1rem; box-shadow: none; }
+body.clean #bar { display: none; }
+@media (prefers-reduced-motion: reduce) { #head, #spot, #bubble, #cursor { transition: none; } }
