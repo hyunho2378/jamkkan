@@ -40,30 +40,30 @@ function go(win, path) {
 
 // 장면 목록. target 은 밝힐 곳, act 는 장면 시작 때 하는 행동, after 는 장면 끝 행동, dur 은 장면 길이(ms)
 const SCENES = [
-  { title: 'PAUSE', sub: '퍼즈(PAUSE)는 어르신이 받은 문자를 누르기 전에 사기 문자인지 판정해 주는 서비스예요.', card: true, dur: 10300 },
-  { view: ['elder'], sub: '묵호동에 혼자 사는 박순자 어르신이 자녀를 사칭한 문자를 받았어요. 받은 문자를 복사해 입력 칸에 붙여 넣어요.',
+  { title: 'PAUSE', sub: '받은 문자, 누르기 전에 잠깐 멈추세요. 퍼즈는 어르신이 받은 문자가 사기인지 먼저 판정해 드리는 서비스예요.', card: true, dur: 10300 },
+  { view: ['elder'], sub: '묵호동에 혼자 사시는 박순자 어르신이 자녀라며 보낸 문자를 받으셨어요. 이 문자를 복사해서 여기에 붙여 넣으면 돼요.',
     act: (d) => find(d.elder, 'button.mob-row', '엄마 나야 폰 고장')?.click(), target: { frame: 'elder', sel: 'textarea' }, dur: 10000 },
-  { view: ['elder'], sub: '문자 확인 버튼을 누르면 위험과 의심, 조심, 안전 중 하나로 판정해요.', target: { frame: 'elder', sel: 'button', text: '문자 확인', exact: true }, dur: 3600,
+  { view: ['elder'], sub: '그리고 문자 확인을 누르면,', target: { frame: 'elder', sel: 'button', text: '문자 확인', exact: true }, dur: 3600,
     after: (d) => find(d.elder, 'button', '문자 확인', true)?.click() },
-  { view: ['elder'], sub: '위험 판정이면 퍼즈 캐릭터가 두 손을 들고 "누르지 말고 지우세요."를 크게 띄워요. 그 아래 지금 할 일이 나와요.', target: { frame: 'elder', sel: '.jam-verdict' }, dur: 7700 },
-  { view: ['elder'], sub: '문자 속 인터넷 주소와 돈이나 급한 일을 재촉하는 말은 굵은 글씨에 밑줄로 표시해요.', target: { frame: 'elder', sel: '.jt-msg' }, dur: 7700 },
-  { view: ['elder', 'family'], sub: '딸에게 보내기 버튼을 누르면 판정 결과와 받은 문자가 딸 휴대폰으로 가요.', target: { frame: 'elder', sel: '.mob-bottom-action' }, dur: 5500,
+  { view: ['elder'], sub: '바로 위험하다고 알려 줘요. 캐릭터가 두 손을 들고, 누르지 말고 지우라고 하죠.', target: { frame: 'elder', sel: '.jam-verdict' }, dur: 7700 },
+  { view: ['elder'], sub: '왜 위험한지도 보여 줘요. 수상한 주소와 급하게 재촉하는 말에 밑줄이 그어져요.', target: { frame: 'elder', sel: '.jt-msg' }, dur: 7700 },
+  { view: ['elder', 'family'], sub: '혼자 판단하기 어려우시면, 딸에게 보내기를 누르시면 돼요.', target: { frame: 'elder', sel: '.mob-bottom-action' }, dur: 5500,
     after: (d) => find(d.elder, '.mob-bottom-action button')?.click() },
-  { view: ['family'], sub: '딸 휴대폰의 퍼즈 화면에 어머니가 보낸 확인 요청이 떠요.', target: { frame: 'family', sel: '.mob-list' }, dur: 5500,
+  { view: ['family'], sub: '그러면 딸 휴대폰에 어머니의 확인 요청이 바로 도착해요.', target: { frame: 'family', sel: '.mob-list' }, dur: 5500,
     after: (d) => find(d.family, '.mob-list button.mob-row')?.click() },
-  { view: ['family'], sub: '딸은 판정 결과와 받은 문자를 보고 "누르지 마세요"와 "전화할게요", "괜찮아요" 중 하나로 답해요.', target: { frame: 'family', sel: 'button', text: '누르지 마세요' }, dur: 6000,
+  { view: ['family'], sub: '딸은 내용을 보고 버튼 하나로 답해요. 누르지 마세요.', target: { frame: 'family', sel: 'button', text: '누르지 마세요' }, dur: 6000,
     after: (d) => find(d.family, 'button', '누르지 마세요')?.click() },
-  { view: ['elder'], sub: '어머니 휴대폰에 딸이 보낸 답장 "누르지 마세요"가 떠요.', target: { frame: 'elder', sel: '.mob-list' }, dur: 4500 },
-  { view: ['console'], sub: '가족이 답하지 않은 위험 문자와 어르신이 이미 누른 문자는 동해시 생활지원사 화면으로 넘어가요.', target: { frame: 'console', sel: 'main section' }, dur: 5800 },
-  { view: ['console'], sub: '생활지원사는 어르신께 전화하거나 집에 찾아가 확인하고, 확인한 방법을 기록해요.',
+  { view: ['elder'], sub: '어머니 휴대폰에도 딸의 답장이 바로 떠요.', target: { frame: 'elder', sel: '.mob-list' }, dur: 4500 },
+  { view: ['console'], sub: '가족이 답하지 않은 위험 문자는 동해시 생활지원사에게 넘어가요.', target: { frame: 'console', sel: 'main section' }, dur: 5800 },
+  { view: ['console'], sub: '생활지원사는 어르신께 전화하거나 직접 찾아가서 확인하고, 그 결과를 기록해요.',
     act: (d, w) => go(w.console, '/console/requests'), target: { frame: 'console', sel: 'h3', text: '생활지원사 할 일', up: 'section' }, dur: 7300 },
-  { view: ['console'], sub: '동별 지도는 동해시 지형 위에 지난 7일 동안 동마다 받은 위험 문자 건수를 막대 높이로 보여 줘요.', act: (d, w) => go(w.console, '/console/map'), target: { frame: 'console', sel: 'aside[aria-label="동별 위험 문자"]' }, dur: 6000 },
-  { view: ['console'], sub: '생활지원사는 사기 문자 종류를 하나 고르고, 담당 어르신 24명의 휴대폰에 주의 문자를 보내요.', act: (d, w) => go(w.console, '/console/notice'), target: { frame: 'console', sel: 'button', text: '명에게 보내기' }, dur: 7300,
+  { view: ['console'], sub: '동별 지도로는 어느 동네 어르신께 먼저 연락할지 정해요.', act: (d, w) => go(w.console, '/console/map'), target: { frame: 'console', sel: 'aside[aria-label="동별 위험 문자"]' }, dur: 6000 },
+  { view: ['console'], sub: '요즘 많이 도는 사기 문자가 있으면, 담당 어르신들께 주의 문자를 한 번에 보내요.', act: (d, w) => go(w.console, '/console/notice'), target: { frame: 'console', sel: 'button', text: '명에게 보내기' }, dur: 7300,
     after: (d) => find(d.console, 'button', '명에게 보내기')?.click() },
-  { view: ['elder'], sub: '보낸 주의 문자는 어르신 휴대폰의 퍼즈 첫 화면 맨 위에 떠요.', act: (d, w) => go(w.elder, '/m/e'), target: { frame: 'elder', sel: '.mob-list' }, dur: 5400 },
-  { view: ['elder'], sub: '받은 문자를 화면 캡처하고 캡처 사진 고르기 버튼으로 올리면, AI 글자 인식이 사진 속 글자를 읽고 같은 기준으로 판정해요.', target: { frame: 'elder', sel: 'button', text: '캡처 사진 고르기' }, dur: 9500 },
-  { view: ['console'], sub: '경찰청 통계에서 60대 전화금융사기 피해는 2016년 1,261건, 2025년 5,801건이에요.', act: (d, w) => go(w.console, '/console/data'), target: { frame: 'console', sel: 'main section' }, dur: 10400 },
-  { title: 'PAUSE', sub: '어르신은 받은 문자를 판정받고, 가족은 답장하고, 생활지원사는 가족 답이 없는 위험 문자를 확인해요.', card: true, end: true, dur: 10200 }
+  { view: ['elder'], sub: '보낸 주의 문자는 어르신 휴대폰 첫 화면 맨 위에 떠요.', act: (d, w) => go(w.elder, '/m/e'), target: { frame: 'elder', sel: '.mob-list' }, dur: 5400 },
+  { view: ['elder'], sub: '문자를 복사하기 어려우면 화면을 캡처해서 올려도 돼요. AI가 사진 속 글자를 읽고 똑같이 판정해요.', target: { frame: 'elder', sel: 'button', text: '캡처 사진 고르기' }, dur: 9500 },
+  { view: ['console'], sub: '경찰청 통계를 보면, 60대 전화금융사기 피해는 2016년 1,261건에서 2025년 5,801건으로 늘었어요.', act: (d, w) => go(w.console, '/console/data'), target: { frame: 'console', sel: 'main section' }, dur: 10400 },
+  { title: 'PAUSE', sub: '어르신은 누르기 전에 확인하고, 가족은 바로 답하고, 생활지원사는 가족이 놓친 문자를 확인해요. 퍼즈였습니다.', card: true, end: true, dur: 10200 }
 ]
 const REC = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('rec')
 const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0)
